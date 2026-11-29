@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|solutionrelative:Input.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\UI_Info.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|solutionrelative:UI_Info.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\DEFS.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|solutionrelative:DEFS.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\Output.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{1AC3DDD7-FDDE-487E-A2A4-52A8FCF7BDB9}|PT-Project.vcxproj|solutionrelative:Output.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -22,11 +30,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UI_Info.h",
+              "DocumentMoniker": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\UI_Info.h",
+              "RelativeDocumentMoniker": "UI_Info.h",
+              "ToolTip": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\UI_Info.h",
+              "RelativeToolTip": "UI_Info.h",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAGIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-29T21:57:40.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "DEFS.h",
+              "DocumentMoniker": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\DEFS.h",
+              "RelativeDocumentMoniker": "DEFS.h",
+              "ToolTip": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\DEFS.h",
+              "RelativeToolTip": "DEFS.h",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-29T21:56:41.465Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "CellPosition.cpp",
               "DocumentMoniker": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\CellPosition.cpp",
               "RelativeDocumentMoniker": "CellPosition.cpp",
@@ -44,14 +78,14 @@
               "RelativeDocumentMoniker": "Input.cpp",
               "ToolTip": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\Input.cpp",
               "RelativeToolTip": "Input.cpp",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAAAKgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAKgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-29T21:23:11.907Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Output.cpp",
               "DocumentMoniker": "C:\\Users\\Ali Abedlhafiz\\Downloads\\Phase1\\Phase1_Code\\Output.cpp",
               "RelativeDocumentMoniker": "Output.cpp",

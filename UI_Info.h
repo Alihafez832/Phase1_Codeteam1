@@ -23,12 +23,19 @@ enum DESIGN_MODE_ITEMS // The items of the Design Mode (you should add more item
 	// If you want to change the menu items order, change the order here
 
 	ITM_ADD_CARD,
-
+	ITM_Select_Card,
+	ITM_Copy_Card,
+	ITM_Paste_Card,
+	ITM_Delete_Card,
+	ITM_Move_Card,
+	ITM_Shuffle_Card,
+	ITM_Save_Grid,
+	ITM_Open_Grid,
 	///TODO: Add more items names here
 
 	ITM_EXIT,
 	ITM_SWITCH_TO_PLAY_MODE,
-	
+
 	DESIGN_ITM_COUNT	// no. of items ==> This should be the last line in this enum
 };
 
@@ -38,11 +45,13 @@ enum PLAY_MODE_ITEMS // The items of the Play Mode (you should add more items)
 	// If you want to change the menu items order, change the order here
 
 	ITM_ROLL_DICE,
+	ITM_Input_Dice_Value,
+	ITM_New_Game,
 
 	///TODO: Add more items names here
 
 	ITM_SWITCH_TO_DESIGN_MODE,
-
+	ITM_EXIT_PLAY,
 	PLAY_ITM_COUNT		// no. of items ==> This should be the last line in this enum
 };
 
@@ -54,14 +63,14 @@ struct UI_Info	// User Interface Info.
 	GUI_MODE InterfaceMode;
 
 	int	width, height,			// Window width and height
-		wx , wy,				// Window starting coordinates
+		wx, wy,				// Window starting coordinates
 		StatusBarHeight,		// Status Bar Height
 		ToolBarHeight,			// Tool Bar Height (distance from top of window to bottom line of toolbar)
 		MenuItemWidth;			// Width of each item in toolbar menu
-	
+
 	int CellHeight;				// Height of 1 CELL
 	int CellWidth;				// Width of 1 CELL
-	
+
 	color MsgColor;				// Messages color (usually used in statusbar)
 	color PlayerInfoColor;		// Players' Info color (used in the toolbar - right-indented)
 
@@ -85,6 +94,6 @@ struct UI_Info	// User Interface Info.
 
 	///TODO: Add more members if needed
 
-} UI ;	// create a global object UI
+} UI;	// create a global object UI
 
 #endif
