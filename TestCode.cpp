@@ -191,23 +191,19 @@ int main()
 
 	for (int i = 0; i < 5; ++i)
 	{
+		pOut->PrintMessage("enter vcell");
 		int v = pIn->GetInteger(pOut);
-		bool valid = cellpos_1.SetVCell(v);
-		pOut->PrintMessage(string(valid ? "Valid input. " : "Invalid input. ") +
-			"Now the vCell = " + to_string(cellpos_1.VCell()));
+		cellpos_1.SetVCell(v);
+		pOut->PrintMessage("Now the vCell = " + to_string(cellpos_1.VCell()));
 		pIn->GetPointClicked(x, y);
-	}
-	pOut->PrintMessage("SetHCell test (5 values). Click to continue.");
-	pIn->GetPointClicked(x, y);
-	for (int i = 0; i < 5; ++i)
-	{
+		pOut->PrintMessage("enter hcell");
 		int h = pIn->GetInteger(pOut);
-		bool valid = cellpos_1.SetHCell(h);
-		pOut->PrintMessage(string(valid ? "Valid input. " : "Invalid input. ") +
-			"Now the hCell = " + to_string(cellpos_1.HCell()));
+		cellpos_1.SetVCell(h);
+		pOut->PrintMessage("Now the hCell = " + to_string(cellpos_1.HCell()));
 		pIn->GetPointClicked(x, y);
 	}
-
+	
+	
 	///TODO:
 	// 1- Ask user to enter an integer and read it using GetInteger()
 	// 2- Call SetVCell() of cellpos_1 with that integer
