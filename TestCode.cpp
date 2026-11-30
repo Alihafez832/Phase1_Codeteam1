@@ -179,16 +179,32 @@ int main()
         actType = pIn->GetUserAction();
         switch (actType)
         {
-        case ADD_CARD:	
-        case Select_Card:
-        case Copy_Card:
-        case Paste_Card:
-        case Delete_Card:
-        case Move_Card:
-        case Shuffle_Card:
-        case Save_Grid:
-        case Open_Grid:
+        case ADD_CARD:
             pOut->PrintMessage("Action: ADD_CARD. Click anywhere.");
+            break;
+        case Select_Card:
+            pOut->PrintMessage("Action: Select_Card. Click anywhere.");
+            break;
+        case Copy_Card:
+            pOut->PrintMessage("Action: Copy_Card. Click anywhere.");
+            break;
+        case Paste_Card:
+            pOut->PrintMessage("Action: Paste_Card. Click anywhere.");
+            break;
+        case Delete_Card:
+            pOut->PrintMessage("Action: Delete_Card. Click anywhere.");
+            break;
+        case Move_Card:
+            pOut->PrintMessage("Action: Move_Card. Click anywhere.");
+            break;
+        case Shuffle_Card:
+            pOut->PrintMessage("Action: Shuffle_Card. Click anywhere.");
+            break;
+        case Save_Grid:
+            pOut->PrintMessage("Action: Save_Grid. Click anywhere.");
+            break;
+        case Open_Grid:
+            pOut->PrintMessage("Action: Open_Grid. Click anywhere.");
             break;
 
         case EXIT:
@@ -202,6 +218,12 @@ int main()
 
         case ROLL_DICE:
             pOut->PrintMessage("Action: ROLL_DICE. Click anywhere.");
+            break;
+        case Input_Dice_Value:
+            pOut->PrintMessage("Action: Input_Dice_Value. Click anywhere.");
+            break;
+        case New_Game:
+            pOut->PrintMessage("Action: New_Game. Click anywhere.");
             break;
 
         case TO_DESIGN_MODE:
