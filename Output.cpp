@@ -185,6 +185,14 @@ void Output::CreateDesignModeToolBar() const
 	// ** MAKE SURE THAT THE IMAGES ARE .JPG FILES **
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	MenuItemImages[ITM_ADD_CARD] = "images\\Menu_Card.jpg";
+	MenuItemImages[ITM_Select_Card] = "images\\Menu_Select.jpg";
+	MenuItemImages[ITM_Copy_Card] = "images\\Menu_Copy.jpg";
+	MenuItemImages[ITM_Paste_Card] = "images\\Menu_Paste.jpg";
+	MenuItemImages[ITM_Delete_Card] = "images\\Menu_Delete.jpg";
+	MenuItemImages[ITM_Move_Card] = "images\\Menu_Move.jpg";
+	MenuItemImages[ITM_Shuffle_Card] = "images\\Menu_Shuffle.jpg";
+	MenuItemImages[ITM_Save_Grid] = "images\\Menu_SaveGrid.jpg";
+	MenuItemImages[ITM_Open_Grid] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
@@ -217,7 +225,10 @@ void Output::CreatePlayModeToolBar() const
 	// ** MAKE SURE THAT THE IMAGES ARE .JPG FILES **
 	string MenuItemImages[PLAY_ITM_COUNT];
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_Input_Dice_Value] = "images\\Menu_InputDice.jpg";
+	MenuItemImages[ITM_New_Game] = "images\\Menu_NewGame.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_ExitPlay.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
 
