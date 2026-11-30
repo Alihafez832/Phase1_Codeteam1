@@ -44,18 +44,25 @@ string Input::GetString(Output *pO) const
 
 int Input::GetInteger(Output *pO) const 
 {
-	string r= GetString(pO);
-	int result = stoi(r);
-
 	///TODO: implement the GetInteger function as described in Input.h file 
 	//       using function GetString() defined above and function stoi()
-	
 
+	string r = GetString(pO);
 
+	if (r.empty())                 // Esc pressed or nothing typed
+		return -1;
+
+	int start = (r[0] == '-') ? 1 : 0;   // allow a minus sign at the start
+	if (start == (int)r.size() || r.size() - start > 9)   // only "-" or too long
+		return -1;
+
+	for (int i = start; i < (int)r.size(); i++)
+		if (r[i] < '0' || r[i] > '9')    // any non-digit -> invalid
+			return -1;
 
 	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
+	return stoi(r);
 
-	return result; // this line should be changed with your implementation
 }
 
 //======================================================================================//

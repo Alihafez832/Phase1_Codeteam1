@@ -163,6 +163,7 @@ int main()
 	string enteredString = pIn->GetString(pOut);
 	pOut->ClearStatusBar();
 	pOut->PrintMessage("You Entered: " + enteredString);
+	pIn->GetPointClicked(x, y);
 
 	///TODO: Add code here to 
 	// 1- Read a string from the user on the status bar
@@ -320,6 +321,8 @@ int main()
 
 			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
+			pOut->PrintPlayersInfo("P0(100, 3), P1(100, 3), P2(100, 3), P3(100, 3)");
+
 			break;
 
 
