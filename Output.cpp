@@ -192,7 +192,7 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_Move_Card] = "images\\Menu_Move.jpg";
 	MenuItemImages[ITM_Shuffle_Card] = "images\\Menu_Shuffle.jpg";
 	MenuItemImages[ITM_Save_Grid] = "images\\Menu_SaveGrid.jpg";
-	MenuItemImages[ITM_Open_Grid] = "images\\Menu_Card.jpg";
+	MenuItemImages[ITM_Open_Grid] = "images\\Menu_OpenGrid.jpg";
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
