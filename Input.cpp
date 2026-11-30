@@ -84,14 +84,14 @@ ActionType Input::GetUserAction() const
 			switch (ClickedItemOrder)
 			{
 			case ITM_ADD_CARD: return ADD_CARD;
-			case ITM_Select_Card, return Select_Card;
-			case ITM_Copy_Card, return Copy_Card;
-			case ITM_Paste_Card, return Paste_Card;
-			case ITM_Delete_Card, return Delete_Card;
-			case ITM_Move_Card, return Move_Card;
-			case ITM_Shuffle_Card, return Shuffle_Card;
-			case ITM_Save_Grid, return Save_Grid;
-			case ITM_Open_Grid, return Open_Grid;
+			case ITM_Select_Card: return Select_Card;
+			case ITM_Copy_Card: return Copy_Card;
+			case ITM_Paste_Card: return Paste_Card;
+			case ITM_Delete_Card: return Delete_Card;
+			case ITM_Move_Card: return Move_Card;
+			case ITM_Shuffle_Card: return Shuffle_Card;
+			case ITM_Save_Grid: return Save_Grid;
+			case ITM_Open_Grid: return Open_Grid;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
 
@@ -120,7 +120,7 @@ ActionType Input::GetUserAction() const
 			switch (ClickedItemOrder)
 			{
 			case ITM_ROLL_DICE: return ROLL_DICE;
-			case ITM_Input_Dice_Value: return Input_Dice;
+			case ITM_Input_Dice_Value: return Input_Dice_Value;
 			case ITM_New_Game:return New_Game;
 			case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
 			case ITM_EXIT_PLAY : return EXIT;
@@ -130,18 +130,13 @@ ActionType Input::GetUserAction() const
 		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 			return GRID_AREA;
 		
-		return STATUS;
+		     return STATUS;
 		}
 	}			///TODO:
 		// perform checks similar to Design mode checks above for the Play Mode
 		// and return the corresponding ActionType
 
 		// just for now ==> This should be updated
-
-	}	
-
-}
-
 ////////////////////////////////////////////////////////////////////////////////////////// 
 
 CellPosition Input::GetCellClicked() const

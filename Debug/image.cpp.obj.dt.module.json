@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\Debug\\image.obj",
+            "outputs": [
+                ".\\Debug\\image.cpp.obj.dt.module.json",
+                ".\\Debug\\image.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

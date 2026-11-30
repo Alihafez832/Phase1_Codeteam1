@@ -185,9 +185,10 @@ void Output::CreateDesignModeToolBar() const
 	// ** MAKE SURE THAT THE IMAGES ARE .JPG FILES **
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	MenuItemImages[ITM_ADD_CARD] = "images\\Menu_Card.jpg";
-	MenuItemImages[ITM_exit_play] = "images\\Menu_Exit.jpg";
-	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "C:\Users\Ali Abedlhafiz\Desktop\pt project\images game1 mode.jpg";
-	MenuItemImages[ITM_EXIT] = "C:\Users\Ali Abedlhafiz\Desktop\pt project\exit image1.jpg";
+	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
+	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
+
+
 	///TODO: Prepare images for each menu item and add it to the list
 
 
@@ -330,7 +331,6 @@ void Output::DrawCell(const CellPosition& cellPos, string cardCode, bool highlig
 	// Hint: (Use GetIntegerSize() window function on variable: cellNum) 
 	//        to set the "w" and "h" variables with its width and height
 
-	int w = 0, h = 0;
 
 	pWind->GetIntegerSize(w, h, cellNum);
 
