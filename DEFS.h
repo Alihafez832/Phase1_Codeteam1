@@ -8,6 +8,7 @@
 enum ActionType // The actions supported (add more as needed)
 {
 	//  [1] Actions of Design Mode  =========================
+	
 	ADD_CARD,		// Add Card Action	
 	Select_Card,
 	Copy_Card,

@@ -179,7 +179,15 @@ int main()
         actType = pIn->GetUserAction();
         switch (actType)
         {
-        case ADD_CARD:
+        case ADD_CARD:	
+        case Select_Card:
+        case Copy_Card:
+        case Paste_Card:
+        case Delete_Card:
+        case Move_Card:
+        case Shuffle_Card:
+        case Save_Grid:
+        case Open_Grid:
             pOut->PrintMessage("Action: ADD_CARD. Click anywhere.");
             break;
 
