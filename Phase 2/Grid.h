@@ -42,6 +42,7 @@ public:
 
 	void RemoveCardFromCell(const CellPosition & pos); // Removes the Card of the Cell of the passed "position"
 
+	Card* GetCardInCell(const CellPosition& pos);
 	void UpdatePlayerCell(Player * player, const CellPosition & newPosition); // Update the player's pCell with the cellList's Cell pointer of the "newPosition",
 	                                                                          // Clears the player's circle from the previous cell
 	    																	  // and  Draws it in the new cell

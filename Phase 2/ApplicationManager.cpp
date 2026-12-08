@@ -1,5 +1,5 @@
 #include "ApplicationManager.h"
-
+#include "DeleteCardAction.h"
 #include "Grid.h"
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
@@ -80,8 +80,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		
 
 		///TODO: Add a case for EACH Action type in the Design mode or Play mode
-
-
+	case Delete_Card:
+			pAct = new DeleteCardAction(this);
+			break;
 
 	case STATUS:	// a click on the status bar ==> no action
 		return;

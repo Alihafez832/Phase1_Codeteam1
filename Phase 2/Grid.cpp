@@ -65,7 +65,12 @@ void Grid::RemoveCardFromCell(const CellPosition & pos)
 		cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
 	}
 }
-
+Card* Grid::GetCardInCell(const CellPosition& pos) const
+{
+	if (!pos.IsValidCell())
+		return NULL;
+	return cellList[pos.VCell()][pos.HCell()]->GetCard();
+}
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 {
 	// Clear the player's circle from the old cell position
