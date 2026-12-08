@@ -15,5 +15,9 @@ public:
 	virtual void Execute();
 
 	virtual ~RollDiceAction();
+
+
+
+
 };
 

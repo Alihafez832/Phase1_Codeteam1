@@ -17,27 +17,38 @@ void RollDiceAction::ReadActionParameters()
 void RollDiceAction::Execute()
 {
 		
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
+    // 1. Get the Grid pointer
+    Grid* pGrid = pManager->GetGrid();
 
+    // 2. Check if the game has already ended
+    if (pGrid->GetEndGame())
+    {
+        pGrid->PrintErrorMessage("The game has already ended!");
+        return;
+    }
 
-	// == Here are some guideline steps (numbered below) to implement this function ==
+    // 3. Generate a random dice number from 1 to 6
+    static bool seeded = false;
 
-	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
-	
-	// -- If not ended, do the following --:
+    if (!seeded)
+    {
+        srand((unsigned int)time(NULL));
+        seeded = true;
+    }
 
-	// 2- Generate a random number from 1 to 6 --> This step is done for you
-	srand((int)time(NULL)); // time is for different seed each run
-	int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
+    int diceNumber = 1 + rand() % 6;
 
-	// 3- Get the "current" player from pGrid
+    // 4. Get the current player
+    Player* pCurrentPlayer = pGrid->GetCurrentPlayer();
 
-	// 4- Move the currentPlayer using function Move of class player
+    // 5. Move the current player
+    pCurrentPlayer->Move(pGrid, diceNumber);
 
-	// 5- Advance the current player number of pGrid
-
-
-	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
+    // 6. Advance to the next player if the game has not ended
+    if (!pGrid->GetEndGame())
+    {
+        pGrid->AdvanceCurrentPlayer();
+    }
 
 }
 
