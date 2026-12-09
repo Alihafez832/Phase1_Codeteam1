@@ -1,23 +1,25 @@
+
 #pragma once
+
 #include "Card.h"
 
 class ChessCard : public Card
 {
+protected:
+	virtual bool IsInPieceRange(int dv, int dh) const = 0;
+
+	virtual void ApplyChessAction(Grid* pGrid, Player* pPlayer) = 0;
 
 public:
+	ChessCard(const CellPosition& pos); 
 
-	ChessCard(const CellPosition & pos);
+	bool IsInRange(const CellPosition& cellPos) const; // Is this cell in the card range?
 
+	bool IsPlayerAffected(Player* pPlayer) const;      // Is this player alive AND in the card range?
 
+	virtual void Apply(Grid* pGrid, Player* pPlayer); // Same steps for all chess cards
 
-	// ============ Virtual Functions ============
+	virtual color GetCellColor();                       // All chess cards have the same color
 
-	virtual	color GetCellColor(); // Returns the cell background color of the card type
-
-	///TODO: decide the parent virtual functions to override here (if any)
-
-	///TODO: Add the NEW VIRTUAL FUNCTIONS needed for Chess Cards 
-
-	virtual ~ChessCard();
+	virtual ~ChessCard(); // A Virtual Destructor
 };
-

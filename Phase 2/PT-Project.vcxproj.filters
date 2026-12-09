@@ -182,6 +182,13 @@
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
     <ClCompile Include="DeleteCardAction.cpp" />
+    <ClCompile Include="InputDiceValueAction.cpp" />
+    <ClCompile Include="Card_KNG.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="Card_QUN.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -291,6 +298,13 @@
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
     <ClInclude Include="DeleteCardAction.h" />
+    <ClInclude Include="InputDiceValueAction.h" />
+    <ClInclude Include="Card_KNG.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="Card_QUN.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />
