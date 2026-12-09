@@ -189,6 +189,12 @@
     <ClCompile Include="Card_QUN.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
+    <ClCompile Include="Card_ROK.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="Card_NYT.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -303,6 +309,12 @@
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
     <ClInclude Include="Card_QUN.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="Card_ROK.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="Card_NYT.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
   </ItemGroup>

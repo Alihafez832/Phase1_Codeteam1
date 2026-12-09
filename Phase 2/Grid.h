@@ -66,7 +66,9 @@ public:
 	
 	Player* GetPlayerAtCell(const CellPosition& position,const Player* currentPlayer) const;
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    
-
+	void HighlightCardRange(ChessCard* pCard);
+	void ClearHighlights();
+	int GetPlayersInCardRange(ChessCard* pCard, Player* players[]) const;
 	// ========= User Interface Functions =========
 
 	void UpdateInterface() const;		// It Updates the Grid according to the last state of the game
