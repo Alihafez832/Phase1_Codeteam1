@@ -121,7 +121,18 @@ bool Grid::GetEndGame() const
 
 void Grid::AdvanceCurrentPlayer()
 {
-	currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount; // this generates value from 0 to MaxPlayerCount - 1 (0 to 3)
+	// Check the next players, skipping anyone who has no lives
+	for (int i = 0; i < MaxPlayerCount; i++)
+	{
+		currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
+
+		if (playerList[currPlayerNumber]->GetLives() > 0)
+			return;
+	}
+
+	// No alive players were found: end the game
+	SetEndGame(true);
+	
 }
 
 // ========= Other Getters =========

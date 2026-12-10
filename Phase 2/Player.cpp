@@ -69,52 +69,53 @@ void Player::ClearDrawing(Output* pOutput) const
 
 // ====== Game Functions ======
 
-void Player::Move(Grid * pGrid, int diceNumber)
+void Player::Move(Grid* pGrid, int diceNumber)
 {
 
-	
 
-		// 1. Store the dice number
-		justRolledDiceNum = diceNumber;
 
-		// A dead player cannot move
-		if (lives <= 0)
-			return;
+	// 1. Store the dice number (used by some cards)
+	justRolledDiceNum = diceNumber;
 
-		// 2. Calculate the destination cell
-		CellPosition position = pCell->GetCellPosition();
+	// 2. A dead player cannot move
+	if (lives <= 0)
+		return;
 
-		int destinationCellNum = position.GetCellNum() + diceNumber;
+	// 3. Get the current position and calculate the destination
+	CellPosition position = pCell->GetCellPosition();
 
-		// If the player exceeds the last cell, discard the move
-		if (destinationCellNum > NumVerticalCells * NumHorizontalCells)
-			return;
+	int destinationCellNum = position.GetCellNum() + diceNumber;
 
-		position.AddCellNum(diceNumber);
+	// 4. If the destination exceeds cell 100, discard the move
+	if (destinationCellNum > NumVerticalCells * NumHorizontalCells + 1)
+		return;
 
-		// 3. Move the player to the destination cell
-		pGrid->UpdatePlayerCell(this, position);
-
-		// 4. Check for collision with another player
-		Player* pOtherPlayer = pGrid->GetPlayerAtCell(position, this);
-
-		if (pOtherPlayer != NULL)
-			pOtherPlayer->Kill(pGrid);
-
-		// 5. Apply the destination cell's card, if it has one
-		Card* pCard = pCell->GetCard();
-
-		if (pCard != NULL)
-			pCard->Apply(pGrid, this);
-
-		// 6. Check if the player reached the final cell
-		if (lives > 0 &&
-			pCell->GetCellPosition().GetCellNum() ==
-			NumVerticalCells * NumHorizontalCells)
-		{
-			pGrid->SetEndGame(true);
-		}
+	// 5. Reaching exactly cell 100 means the player wins
+	// Cell 100 is not an actual grid cell, so do not update pCell.
+	if (destinationCellNum == NumVerticalCells * NumHorizontalCells + 1)
+	{
+		pGrid->SetEndGame(true);
+		return;
 	}
+
+	// 6. Update the CellPosition using the dice number
+	position.AddCellNum(diceNumber);
+
+	// 7. Move and redraw the player in the destination cell
+	pGrid->UpdatePlayerCell(this, position);
+
+	// 8. Check for collision with another player at the destination
+	Player* pOtherPlayer = pGrid->GetPlayerAtCell(position, this);
+
+	if (pOtherPlayer != NULL)
+		pOtherPlayer->Kill(pGrid);
+
+	// 9. Apply the card in the destination cell, if one exists
+	Card* pCard = pCell->GetCard();
+
+	if (pCard != NULL)
+		pCard->Apply(pGrid, this);
+}
 
 
 
