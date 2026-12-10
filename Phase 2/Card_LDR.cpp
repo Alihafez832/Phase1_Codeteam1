@@ -3,6 +3,7 @@
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
+	rows = 0;
 }
 
 Card_LDR::~Card_LDR(void)
@@ -12,8 +13,9 @@ Card_LDR::~Card_LDR(void)
 void Card_LDR::SetRows(int rows)
 {
 	///TOODO: Make any needed validations (if any)
-
-	this->rows = rows;
+	if (rows > 0 && rows < NumVerticalCells) {
+		this->rows = rows;
+	}
 }
 
 void Card_LDR::ReadCardInputs(Grid * pGrid)
