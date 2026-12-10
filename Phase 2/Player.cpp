@@ -26,8 +26,12 @@ Cell* Player::GetCell() const
 
 void Player::SetLives(int lives)
 {
-	// Make any needed validations
-	this->lives = lives;
+	if (lives < 0)
+		this->lives = 0;
+	else if (lives > 3)
+		this->lives = 3;
+	else
+		this->lives = lives;
 }
 
 int Player::GetLives() const
@@ -98,17 +102,24 @@ void Player::Move(Grid* pGrid, int diceNumber)
 		return;
 	}
 
+	
+
 	// 6. Update the CellPosition using the dice number
 	position.AddCellNum(diceNumber);
 
-	// 7. Move and redraw the player in the destination cell
-	pGrid->UpdatePlayerCell(this, position);
-
-	// 8. Check for collision with another player at the destination
+	// 7. Check for another player BEFORE moving
 	Player* pOtherPlayer = pGrid->GetPlayerAtCell(position, this);
 
+	// 8. Kill the player occupying the destination
 	if (pOtherPlayer != NULL)
 		pOtherPlayer->Kill(pGrid);
+
+	// 9. Move the current player
+	pGrid->UpdatePlayerCell(this, position);
+
+	// 10. Redraw the killed player at cell 1
+	if (pOtherPlayer != NULL)
+		pOtherPlayer->Draw(pGrid->GetOutput());
 
 	// 9. Apply the card in the destination cell, if one exists
 	Card* pCard = pCell->GetCard();
@@ -133,6 +144,31 @@ void Player::Kill(Grid* pGrid)
 
 	pGrid->UpdatePlayerCell(this, startPosition);
 
+}
+
+
+
+void Player::DecreaseHealth(Grid* pGrid, int amount)
+{
+	// A dead player cannot lose more health
+	if (lives <= 0)
+		return;
+
+	// Decrease the player's health
+	health -= amount;
+
+	// If health reaches zero or below, kill the player
+	if (health <= 0)
+		Kill(pGrid);
+}
+void Player::Reset(Grid* pGrid)
+{
+	lives = 3;
+	health = 100;
+	justRolledDiceNum = 0;
+
+	CellPosition startPosition(NumVerticalCells - 1, 0);
+	pGrid->UpdatePlayerCell(this, startPosition);
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

@@ -119,6 +119,23 @@ bool Grid::GetEndGame() const
 	return endGame;
 }
 
+
+
+void Grid::Reset()
+{
+	currPlayerNumber = 0;
+	endGame = false;
+
+	// Reset all four players
+	for (int i = 0; i < MaxPlayerCount; i++)
+	{
+		playerList[i]->Reset(this);
+	}
+
+	
+	
+}
+
 void Grid::AdvanceCurrentPlayer()
 {
 	// Check the next players, skipping anyone who has no lives
@@ -134,6 +151,8 @@ void Grid::AdvanceCurrentPlayer()
 	SetEndGame(true);
 	
 }
+
+
 
 // ========= Other Getters =========
 
