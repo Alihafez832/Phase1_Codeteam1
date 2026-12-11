@@ -36,7 +36,9 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
 
-
+bool Card::IsValidPosition(const CellPosition & pos)const {
+	return (pos.GetCellNum() != 1 && pos.GetCellNum() != 99);
+}
 Card::~Card()
 {
 }

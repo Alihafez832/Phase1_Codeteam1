@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Player.h"
 #include "CellPosition.h"
 #include <string>
@@ -25,9 +24,8 @@ public:
 	string GetCardCode();             // The getter of card number
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
-	                                                  // It is not a virtual function, because same implementation for any Card Type
-
-	// ============ Virtual Functions ============
+	                     // It is not a virtual function, because same implementation for any Card Type
+	virtual bool IsValidPosition(const CellPosition& pos) const;	// ============ Virtual Functions ============
 
 	///TODO: For each of the following virtual functions, decide if it should be [ pure ] virtual or not
 

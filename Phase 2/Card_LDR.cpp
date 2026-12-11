@@ -54,7 +54,12 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	//    If he reaches a card, show “You have reached a card: <card type, card inputs>. Click to continue.”, wait for a click, then apply the card action.
 	
 	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ", Rows=" + to_string(rows) + ">" + ". Click to continue ...");
-
+	CellPosition pos = pPlayer->GetCell()->GetCellPosition();
+	int newRow = pos.VCell() - rows;
+	if (newRow < 0)
+		newRow = 0;
+	CellPosition newPos(newRow, pos.HCell());
+	pGrid->UpdatePlayerCell(pPlayer, newPos);
 
 	// 2- Move the player up the number of "rows"
 	
@@ -63,4 +68,9 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 
 
 
+}
+
+bool Card_LDR::IsValidPosition(const CellPosition& pos) const
+{
+	return Card::IsValidPosition(pos) && pos.VCell() != 0;
 }

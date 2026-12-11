@@ -46,7 +46,16 @@ void AddCardAction::Execute()
 
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters(); 
-	
+	Grid* pGridCheck = pManager->GetGrid();
+	if (!cardPosition.IsValidCell()) {
+		pGridCheck->PrintErrorMessage("error: you must click on a grid cell! click to continue...");
+		return;
+	}
+	int cellNum = cardPosition.GetCellNum();
+	if (cellNum == 1 || cellNum == 99) {
+		pGridCheck->PrintErrorMessage("error: no card is allowed to be put in cell 1 or 99! click to continue...");
+		return;
+	}
 	// 2- If condition on the "cardCode" and create the appropriate card object type
 
 	Card * pCard = NULL; // will point to the card object type
@@ -65,6 +74,11 @@ void AddCardAction::Execute()
 
 		// B- Make the "pCard" reads its own card inputs: ReadCardInputs(), 
 		//    It is virtual and depends on the card type
+		if (!pCard->IsValidPosition(cardPosition)){
+			pGrid->PrintErrorMessage("Error:The card cannot be placed to this cell! Click to continue ...");
+			delete pCard;
+			return;
+		}
 		pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
 
 		// C- Add the card object to its Cell
@@ -75,6 +89,7 @@ void AddCardAction::Execute()
 		{
 			// Print an appropriate message
 			pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
+			delete pCard;
 		}
 		
 	}

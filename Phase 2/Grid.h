@@ -2,7 +2,6 @@
 
 #include "UI_Info.h"
 #include "DEFS.h"
-
 #include "Input.h"
 #include "Output.h"
 #include "CellPosition.h"
@@ -11,7 +10,7 @@
 class Cell;
 class Card;
 class Player;
-
+class ChessCard;
 class Grid
 {
 	Output * pOutput;   // A pointer to the Output object
