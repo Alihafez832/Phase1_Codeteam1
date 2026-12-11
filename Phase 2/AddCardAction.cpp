@@ -1,5 +1,5 @@
 #include "AddCardAction.h"
-
+#include "Card_SNK.h"
 #include "Input.h"
 #include "Output.h"
 #include "Card_LDR.h"
@@ -61,7 +61,8 @@ void AddCardAction::Execute()
 	Card * pCard = NULL; // will point to the card object type
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
-
+	else if (cardCode == "SNK")
+		pCard = new Card_SNK(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 
 

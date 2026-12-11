@@ -18,6 +18,11 @@ Cell::Cell(int v, int h) : position(v, h)
 	highlighted = false;
 }
 
+void Cell::SetHighlighted(bool h)
+{
+	highlighted = h;
+}
+
 
 // ======= Setters and Getters Functions ======= 
 

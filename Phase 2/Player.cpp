@@ -39,6 +39,27 @@ int Player::GetLives() const
 	return lives;
 }
 
+int Player::GetHealth() const
+{
+	return health;
+}
+
+void Player::AddExtraLife(int amount)
+{
+	if (lives <= 0)
+		return;
+	SetLives(lives + amount);
+}
+
+void Player::IncreaseHealth(int amount)
+{
+	if (lives <= 0 || amount <= 0)
+		return;
+	health += amount;
+	if (health > 100)
+		health = 100;
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOutput) const

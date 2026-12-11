@@ -7,7 +7,7 @@ public:
 	void SetRows(int rows);
 	virtual void ReadCardInputs(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
-	virtual bool IsVlaidPosition(const CellPosition& pos)const;
+	virtual bool IsValidPosition(const CellPosition& pos)const;
 	virtual ~Card_SNK();
 };
 

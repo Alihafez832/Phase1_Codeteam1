@@ -1,5 +1,5 @@
 #include "Grid.h"
-
+#include"ChessCard.h"
 #include "Cell.h"
 #include "Card.h"
 #include "Player.h"
@@ -180,6 +180,38 @@ Player* Grid::GetPlayerAtCell(const CellPosition& position, const Player* curren
 Player * Grid::GetCurrentPlayer() const
 {
 	return playerList[currPlayerNumber];
+}
+
+void Grid::HighlightCardRange(ChessCard* pCard)
+{
+	for (int i = 0;i < NumVerticalCells;i++) {
+		for (int j = 0;j < NumVerticalCells;j++) {
+			if (pCard->IsInRange(cellList[i][j]->GetCellPosition())) {
+				cellList[i][j]->SetHighlighted(true);
+				cellList[i][j]->Draw(pOutput);
+			}
+		}
+	}
+}
+
+void Grid::ClearHighlights()
+{
+	for (int i = 0;i < NumVerticalCells;i++) {
+		for (int j = 0;j < NumVerticalCells;j++) {
+			cellList[i][j]->SetHighlighted(false);
+			cellList[i][j]->Draw(pOutput);
+		}
+	}
+}
+
+int Grid::GetPlayersInCardRange(ChessCard* pCard, Player* players[]) const
+{
+	int count = 0;
+	for (int i = 0;i < MaxPlayerCount;i++) {
+		if (pCard->IsPlayerAffected(playerList[i]))
+			players[count++] = players[i];
+	}
+	return count;
 }
 
 // ========= User Interface Functions =========

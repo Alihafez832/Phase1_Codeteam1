@@ -25,7 +25,9 @@ public:
 
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
-
+	int GetHealth()const;
+	void AddExtraLife(int amount = 1);
+	void IncreaseHealth(int amount);
 	///TODO: You can add setters and getters for data members here (if needed)
 
 	// ====== Drawing Functions ======
