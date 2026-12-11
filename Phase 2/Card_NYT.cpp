@@ -47,7 +47,7 @@ void Card_NYT::ApplyChessAction(Grid * pGrid, Player * pPlayer)
 
 			pTarget = pGrid->GetPlayerAtCell(clickedCell, pPlayer); // NULL if no alive player
 
-			if (pTarget != NULL)             
+			if (pTarget !=  NULL)             
 				validClick = true;
 			else if (!rangeHasPlayers)       
 				validClick = true;
@@ -59,7 +59,7 @@ void Card_NYT::ApplyChessAction(Grid * pGrid, Player * pPlayer)
 			GiveBonus(pGrid, pTarget);
 	}
 
-	pOutput->ClearStatusBar();
+	pOutput-> ClearStatusBar();
 }
 
 void Card_NYT::GiveBonus(Grid * pGrid, Player * pTarget)

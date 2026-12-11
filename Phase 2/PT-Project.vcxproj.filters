@@ -189,6 +189,9 @@
     <ClCompile Include="Card_QUN.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
+    <ClCompile Include="NewGameAction.cpp" />
+    <ClCompile Include="SwitchToPlayModeAction.cpp" />
+    <ClCompile Include="SwitchToDesignModeAction.cpp" />
     <ClCompile Include="Card_ROK.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
@@ -311,6 +314,9 @@
     <ClInclude Include="Card_QUN.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
+    <ClInclude Include="NewGameAction.h" />
+    <ClInclude Include="SwitchToPlayModeAction.h" />
+    <ClInclude Include="SwitchToDesignModeAction.h" />
     <ClInclude Include="Card_ROK.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
