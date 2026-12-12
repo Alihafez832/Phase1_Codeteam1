@@ -4,6 +4,8 @@
 #include "Output.h"
 #include "Card_LDR.h"
 #include"Card_CEL.h"
+#include "Card_BNS.h"
+
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -66,6 +68,8 @@ void AddCardAction::Execute()
 		pCard = new Card_SNK(cardPosition);
 	else if (cardCode == "CEL")
 		pCard = new Card_CEL(cardPosition);
+	else if (cardCode == "BNS")
+		pCard = new Card_BNS(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 
 
