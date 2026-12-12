@@ -14,7 +14,7 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 	pOutput->PrintMessage("new card_BNS! type the action (liver or health) then press ENTER...");
 	string action = pInput->GetString(pOutput);
 	while (action!= "lives" && action!="health"){
-		pOutput->PrintMessage("Invalid! type exactly (lives) or (health) then clik ENTER...");
+		pOutput->PrintMessage("Invalid! type exactly (lives) or (health) then click ENTER...");
 		action = pInput->GetString(pOutput);
 	}
 	giveLives = (action == "lives");
