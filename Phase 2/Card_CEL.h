@@ -1,0 +1,13 @@
+#pragma once
+#include"NormalCard.h"
+class Card_CEL:public NormalCard
+{
+	CellPosition destination;
+public:
+	Card_CEL(const CellPosition& pos);
+	void SetDestination(const CellPosition& dest);
+	virtual void ReadCadInputs(Grid* pGrid);
+	virtual void Apply(Grid* pGrid, Player* pPlayer);
+	virtual ~Card_CEL();
+};
+

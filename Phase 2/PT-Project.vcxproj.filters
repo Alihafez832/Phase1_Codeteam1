@@ -198,6 +198,8 @@
     <ClCompile Include="Card_NYT.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
+    <ClCompile Include="Card_SNK.cpp" />
+    <ClCompile Include="Card_CEL.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -323,6 +325,8 @@
     <ClInclude Include="Card_NYT.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
+    <ClInclude Include="Card_SNK.h" />
+    <ClInclude Include="Card_CEL.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

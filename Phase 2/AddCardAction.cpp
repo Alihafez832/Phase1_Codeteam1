@@ -3,6 +3,7 @@
 #include "Input.h"
 #include "Output.h"
 #include "Card_LDR.h"
+#include"Card_CEL.h"
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -63,6 +64,8 @@ void AddCardAction::Execute()
 		pCard = new Card_LDR(cardPosition);
 	else if (cardCode == "SNK")
 		pCard = new Card_SNK(cardPosition);
+	else if (cardCode == "CEL")
+		pCard = new Card_CEL(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 
 
