@@ -13,7 +13,8 @@ class Player
 	int lives;	     	   // current number of player lives
 	int health;		       // current value of player's health
 	int justRolledDiceNum; // the current dice number which is just rolled by the player
-	
+	bool extraRoll;
+	bool skipNextRoll;
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
@@ -29,7 +30,11 @@ public:
 	void AddExtraLife(int amount = 1);
 	void IncreaseHealth(int amount);
 	///TODO: You can add setters and getters for data members here (if needed)
-
+	int GetJustRolledDiceNum()const;
+	void SetExtraRoll(bool value);
+	bool HasExtraRoll()const;
+	void SetSkipNextRoll(bool value);
+	bool MustSkipNextRoll()const;
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOutput) const;			// Draws the Player's Circle on its current cell

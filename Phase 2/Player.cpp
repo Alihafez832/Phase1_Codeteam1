@@ -4,7 +4,7 @@
 #include "ChessCard.h"
 
 Player::Player(Cell * pCell, int playerNum) : pCell(pCell), playerNum(playerNum),
-lives(3), health(100), justRolledDiceNum(0)
+lives(3), health(100), justRolledDiceNum(0) , extraRoll(false) , skipNextRoll(false)
 
 {
 	this->pCell = pCell;
@@ -58,6 +58,31 @@ void Player::IncreaseHealth(int amount)
 	health += amount;
 	if (health > 100)
 		health = 100;
+}
+
+int Player::GetJustRolledDiceNum() const
+{
+	return justRolledDiceNum;
+}
+
+void Player::SetExtraRoll(bool value)
+{
+	extraRoll = value;
+}
+
+bool Player::HasExtraRoll() const
+{
+	return extraRoll;
+}
+
+void Player::SetSkipNextRoll(bool value)
+{
+	skipNextRoll = value;
+}
+
+bool Player::MustSkipNextRoll() const
+{
+	return skipNextRoll;
 }
 
 // ====== Drawing Functions ======
@@ -187,7 +212,8 @@ void Player::Reset(Grid* pGrid)
 	lives = 3;
 	health = 100;
 	justRolledDiceNum = 0;
-
+	extraRoll = false;
+	skipNextRoll = false;
 	CellPosition startPosition(NumVerticalCells - 1, 0);
 	pGrid->UpdatePlayerCell(this, startPosition);
 }

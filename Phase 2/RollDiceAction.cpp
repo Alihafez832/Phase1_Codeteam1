@@ -40,14 +40,22 @@ void RollDiceAction::Execute()
 
     // 4. Get the current player
     Player* pCurrentPlayer = pGrid->GetCurrentPlayer();
-
+    if (pCurrentPlayer->MustSkipNextRoll()) {
+        pCurrentPlayer->SetSkipNextRoll(false);
+        pGrid->PrintErrorMessage("this player skips his roll, click to continue...");
+        pGrid->AdvanceCurrentPlayer();
+        return;
+    }
     // 5. Move the current player
     pCurrentPlayer->Move(pGrid, diceNumber);
 
     // 6. Advance to the next player if the game has not ended
     if (!pGrid->GetEndGame())
     {
-        pGrid->AdvanceCurrentPlayer();
+        if (pCurrentPlayer->HasExtraRoll())
+            pCurrentPlayer->SetExtraRoll(false);
+        else
+            pGrid->AdvanceCurrentPlayer();
     }
 
 }

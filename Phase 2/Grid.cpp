@@ -185,7 +185,7 @@ Player * Grid::GetCurrentPlayer() const
 void Grid::HighlightCardRange(ChessCard* pCard)
 {
 	for (int i = 0;i < NumVerticalCells;i++) {
-		for (int j = 0;j < NumVerticalCells;j++) {
+		for (int j = 0;j < NumHorizontalCells;j++) {
 			if (pCard->IsInRange(cellList[i][j]->GetCellPosition())) {
 				cellList[i][j]->SetHighlighted(true);
 				cellList[i][j]->Draw(pOutput);
@@ -197,7 +197,7 @@ void Grid::HighlightCardRange(ChessCard* pCard)
 void Grid::ClearHighlights()
 {
 	for (int i = 0;i < NumVerticalCells;i++) {
-		for (int j = 0;j < NumVerticalCells;j++) {
+		for (int j = 0;j < NumHorizontalCells;j++) {
 			cellList[i][j]->SetHighlighted(false);
 			cellList[i][j]->Draw(pOutput);
 		}
@@ -209,7 +209,7 @@ int Grid::GetPlayersInCardRange(ChessCard* pCard, Player* players[]) const
 	int count = 0;
 	for (int i = 0;i < MaxPlayerCount;i++) {
 		if (pCard->IsPlayerAffected(playerList[i]))
-			players[count++] = players[i];
+			players[count++] = playerList[i];
 	}
 	return count;
 }

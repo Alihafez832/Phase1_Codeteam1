@@ -8,7 +8,7 @@ Card_SNK::Card_SNK(const CellPosition& pos):NormalCard(pos)
 
 void Card_SNK::SetRows(int rows)
 {
-	if (rows > 0 && rows < NumVerticalCells)
+	if (rows > 0 )
 		this->rows = rows;
 }
 
@@ -18,6 +18,10 @@ void Card_SNK::ReadCardInputs(Grid* pGrid)
 	Output* pOutput = pGrid->GetOutput();
 	pOutput->PrintMessage("New card_snk: enter its number of rows...");
 	int r = pInput->GetInteger(pOutput);
+	while (r <= 0) {
+		pOutput->PrintMessage("invalid! rows must be greater than 0...");
+		r = pInput->GetInteger(pOutput);
+	}
 	SetRows(r);
 	pOutput->ClearStatusBar();
 }
@@ -31,9 +35,6 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 		newRow = NumVerticalCells - 1;
 	CellPosition newPos(newRow, pos.HCell());
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
-	Card* pDestCard = pGrid->GetCardInCell(newPos);
-	if (pDestCard != NULL)
-		pDestCard->Apply(pGrid, pPlayer);
 }
 
 bool Card_SNK::IsValidPosition(const CellPosition& pos) const

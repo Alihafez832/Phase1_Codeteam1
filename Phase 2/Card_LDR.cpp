@@ -13,7 +13,7 @@ Card_LDR::~Card_LDR(void)
 void Card_LDR::SetRows(int rows)
 {
 	///TOODO: Make any needed validations (if any)
-	if (rows > 0 && rows < NumVerticalCells) {
+	if (rows > 0 ) {
 		this->rows = rows;
 	}
 }
@@ -32,6 +32,10 @@ void Card_LDR::ReadCardInputs(Grid * pGrid)
 	
 	pOutput->PrintMessage("New Card_LDR: Enter its number of rows ...");
 	int r = pInput->GetInteger(pOutput);
+	while (r <= 0){
+		pOutput->PrintMessage("invalid! rows must be greater than 0...");
+		r = pInput->GetInteger(pOutput);
+	}
 	SetRows(r); // Use the setter to perform the validations
 
 	// [ Note ]:
