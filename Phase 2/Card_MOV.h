@@ -1,7 +1,13 @@
 #pragma once
 #include "NormalCard.h"
 
-class Card_MOV
+class Card_MOV:public NormalCard
 {
+	bool forward;
+public:
+	Card_MOV(CellPosition& pos);
+	virtual void ReadCardInputs(Grid* pGrid);
+	virtual void Apply(Grid* pGrid, Player* pPlayer);
+	virtual~Card_MOV();
 };
 

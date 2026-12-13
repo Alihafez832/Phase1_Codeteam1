@@ -16,7 +16,7 @@ void Card_DIC::ReadCardInputs(Grid* pGrid)
 		pOutput->PrintMessage("Invalid! type exactly (Extra) or (Skip) then click ENTER...");
 		action = pInput->GetString(pOutput);
 	}
-	extraRoll = (action == "lives");
+	extraRoll = (action == "extra");
 	pOutput->ClearStatusBar();
 }
 

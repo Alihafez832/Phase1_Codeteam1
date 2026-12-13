@@ -1,1 +1,51 @@
 #include "Card_MOV.h"
+
+Card_MOV::Card_MOV(CellPosition& pos):NormalCard(pos)
+{
+	forward = true;
+	cardCode = "MOV";
+}
+
+void Card_MOV::ReadCardInputs(Grid* pGrid)
+{
+	Input* pInput = pGrid->GetInput();
+	Output* pOutput = pGrid->GetOutput();
+	pOutput->PrintMessage("new card_MOV! type the direction (forward or backward) then press ENTER...");
+	string direction = pInput->GetString(pOutput);
+	while (direction != "backward" && direction != "forward") {
+		pOutput->PrintMessage("Invalid! type exactly (forward) or (backward) then click ENTER...");
+		direction = pInput->GetString(pOutput);
+	}
+	forward = (direction == "forward");
+	pOutput->ClearStatusBar();
+}
+
+void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
+{
+	string dir = forward ? "forward" : "backward";
+	pGrid->PrintErrorMessage("you have reached a card: <" + cardCode + ", " + dir + ">.click to continue...");
+	int dice = pPlayer->GetJustRolledDiceNum();
+	int currentNum = pPlayer->GetCell()->GetCellPosition().GetCellNum();
+	int NewNum;
+	if (forward)
+		NewNum = currentNum + dice;
+	else
+		NewNum = currentNum - dice;
+	if (NewNum == NumHorizontalCells * NumVerticalCells + 1) {
+		pGrid->SetEndGame(true);
+		return;
+	}
+	if (NewNum<1 || NewNum>NumHorizontalCells * NumVerticalCells)
+		return;
+	CellPosition newPos(NewNum);
+	pGrid->UpdatePlayerCell(pPlayer, newPos);
+	if (forward) {
+		Card* pDestCard = pGrid->GetCardInCell(newPos);
+		if (pDestCard != NULL)
+			pDestCard->Apply(pGrid, pPlayer);
+	}
+}
+
+Card_MOV::~Card_MOV()
+{
+}
