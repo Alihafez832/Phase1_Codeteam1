@@ -119,6 +119,18 @@ void Player::ClearDrawing(Output* pOutput) const
 
 // ====== Game Functions ======
 
+void Player::MoveToCell(Grid* pGrid, const CellPosition& destination)
+{
+	Player* pOtherPlayer = NULL;
+	if (destination.GetCellNum() != 1)
+		pOtherPlayer = pGrid->GetPlayerAtCell(destination, this);
+	if (pOtherPlayer != NULL)
+		pOtherPlayer->Kill(pGrid);
+	pGrid->UpdatePlayerCell(this, destination);
+	if (pOtherPlayer != NULL)
+		pOtherPlayer->Draw(pGrid->GetOutput());	
+}
+
 void Player::Move(Grid* pGrid, int diceNumber)
 {
 
@@ -153,23 +165,10 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	// 6. Update the CellPosition using the dice number
 	position.AddCellNum(diceNumber);
 
-	// 7. Check for another player BEFORE moving
-	Player* pOtherPlayer = pGrid->GetPlayerAtCell(position, this);
-
-	// 8. Kill the player occupying the destination
-	if (pOtherPlayer != NULL)
-		pOtherPlayer->Kill(pGrid);
-
-	// 9. Move the current player
-	pGrid->UpdatePlayerCell(this, position);
-
-	// 10. Redraw the killed player at cell 1
-	if (pOtherPlayer != NULL)
-		pOtherPlayer->Draw(pGrid->GetOutput());
-
-	// 9. Apply the card in the destination cell, if one exists
+	// 7. Move to the destination (this also kills a player standing there)
+	MoveToCell(pGrid, position);
+	// 8. Apply the card in the destination cell, if one exists
 	Card* pCard = pCell->GetCard();
-
 	if (pCard != NULL)
 		pCard->Apply(pGrid, this);
 }

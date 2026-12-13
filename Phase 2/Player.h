@@ -42,7 +42,7 @@ public:
 	void ClearDrawing(Output* pOutput) const;	// Clears the Player's Circle from its current cell
 
 	// ====== Game Functions ======
-
+	void MoveToCell(Grid* pGrid, const CellPosition& destination);
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	void Kill(Grid* pGrid); 
 	void Reset(Grid* pGrid);
