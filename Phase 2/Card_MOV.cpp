@@ -49,3 +49,16 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 Card_MOV::~Card_MOV()
 {
 }
+
+void Card_MOV::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << (forward ? "forward" : "backward") << endl;
+}
+
+void Card_MOV::Load(ifstream& Infile)
+{
+	string direction;
+	Infile >> direction;
+	forward = (direction == "forward");
+}

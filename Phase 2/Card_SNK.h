@@ -9,6 +9,8 @@ public:
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
 	virtual bool IsValidPosition(const CellPosition& pos)const;
 	virtual ~Card_SNK();
+	virtual void Save(ofstream& OutFile);
+	virtual void Load(ifstream& Infile);
 };
 
 

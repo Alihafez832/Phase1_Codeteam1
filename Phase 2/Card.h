@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "CellPosition.h"
 #include <string>
+#include<fstream>
 using namespace std;
 
 // Base Class of All Types of Cards
@@ -41,7 +42,8 @@ public:
 	// They should be overridden appropriately by each inherited class
 
 	///TODO: Decide the parameters that you should pass to each function ====	
-	
+	virtual void Save(ofstream& OutFile);
+	virtual void Load(ifstream& Infile);
 	//virtual void Save(ofstream &OutFile) = 0;	// Saves the GameObject parameters to the file
 	//virtual void Load(ifstream &Infile) = 0;	// Loads and Reads the GameObject parameters from the file
 

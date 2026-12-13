@@ -36,3 +36,17 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 Card_CEL::~Card_CEL()
 {
 }
+
+void Card_CEL::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << destination.GetCellNum() << endl;
+}
+
+void Card_CEL::Load(ifstream& Infile)
+{
+	int num;
+	Infile >> num;
+	CellPosition dest(num);
+	SetDestination(dest);
+}

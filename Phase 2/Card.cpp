@@ -39,6 +39,13 @@ void Card::ReadCardInputs(Grid * pGrid)
 bool Card::IsValidPosition(const CellPosition & pos)const {
 	return (pos.GetCellNum() != 1 && pos.GetCellNum() != 99);
 }
+void Card::Save(ofstream& OutFile)
+{
+	OutFile << cardCode << " " << position.GetCellNum();
+}
+void Card::Load(ifstream& Infile)
+{
+}
 Card::~Card()
 {
 }

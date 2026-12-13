@@ -42,3 +42,18 @@ void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 Card_BNS::~Card_BNS()
 {
 }
+
+void Card_BNS::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << (giveLives ? "lives":"health") << " " << amount << endl;
+}
+
+void Card_BNS::Load(ifstream& Infile)
+{
+	string action;
+	int value;
+	Infile >> action >> value;
+	giveLives = (action == "lives");
+	amount = value;
+}

@@ -78,3 +78,16 @@ bool Card_LDR::IsValidPosition(const CellPosition& pos) const
 {
 	return Card::IsValidPosition(pos) && pos.VCell() != 0;
 }
+
+void Card_LDR::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << rows << endl;
+}
+
+void Card_LDR::Load(ifstream& Infile)
+{
+	int r;
+	Infile >> r;
+	SetRows(r);
+}

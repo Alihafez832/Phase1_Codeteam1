@@ -21,6 +21,10 @@ public:
 	                                                  // by moving him up the number of "rows"
 	virtual bool IsValidPosition(const CellPosition& pos)const;
 
+	virtual void Save(ofstream& OutFile);
+
+	virtual void Load(ifstream& Infile);
+
 	virtual ~Card_LDR(); // A Virtual Destructor
 };
 

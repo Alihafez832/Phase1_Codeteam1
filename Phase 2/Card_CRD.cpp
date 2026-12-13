@@ -41,3 +41,16 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 Card_CRD::~Card_CRD()
 {
 }
+
+void Card_CRD::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << (next ? "next" : "previous") << endl;
+}
+
+void Card_CRD::Load(ifstream& Infile)
+{
+	string direction;
+	Infile >> direction;
+	next = (direction == "previous");
+}

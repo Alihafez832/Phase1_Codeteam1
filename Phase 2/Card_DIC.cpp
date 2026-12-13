@@ -33,3 +33,16 @@ void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 Card_DIC::~Card_DIC()
 {
 }
+
+void Card_DIC::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << (extraRoll ? "extra" : "skip") << endl;
+}
+
+void Card_DIC::Load(ifstream& Infile)
+{
+	string action;
+	Infile >> action;
+	extraRoll = (action == "extra");
+}

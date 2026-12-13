@@ -9,5 +9,7 @@ public:
 	virtual void ReadCardInputs(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
 	virtual~Card_CRD();
+	virtual void Save(ofstream& OutFile);
+	virtual void Load(ifstream& Infile);
 };
 

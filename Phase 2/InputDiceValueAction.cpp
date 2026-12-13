@@ -32,7 +32,13 @@ void InputDiceValueAction::Execute()
         pGrid->PrintErrorMessage("The game has already ended!");
         return;
     }
-
+    Player* pPlayer = pGrid->GetCurrentPlayer();
+    if (pPlayer->MustSkipNextRoll()) {
+        pPlayer->SetSkipNextRoll(false);
+        pGrid->PrintErrorMessage("This player skips his role, click to continue...");
+        pGrid->AdvanceCurrentPlayer();
+        return;
+    }
     // 3. Read the dice value entered by the user
     ReadActionParameters();
 
@@ -52,7 +58,10 @@ void InputDiceValueAction::Execute()
     // 7. Advance to the next player if the game has not ended
     if (!pGrid->GetEndGame())
     {
-        pGrid->AdvanceCurrentPlayer();
+        if (pCurrentPlayer->HasExtraRoll())
+            pCurrentPlayer->SetExtraRoll(false);
+        else
+            pGrid->AdvanceCurrentPlayer();
     }
 }
 

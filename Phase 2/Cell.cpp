@@ -59,3 +59,8 @@ void Cell::Draw(Output* pOutput) const
 		pOutput->DrawCell(position, "", highlighted); // draw empty cell (no card -1)
 }
 
+Cell::~Cell()
+{
+	delete pCard;
+}
+
