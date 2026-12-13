@@ -7,6 +7,7 @@
 #include "Card_BNS.h"
 #include "Card_DIC.h"
 #include "Card_MOV.h"
+#include "Card_CRD.h"
 
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
@@ -76,6 +77,8 @@ void AddCardAction::Execute()
 		pCard = new Card_DIC(cardPosition);
 	else if (cardCode == "MOV")
 		pCard = new Card_MOV(cardPosition);
+	else if (cardCode == "CRD")
+		pCard = new Card_CRD(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 
 

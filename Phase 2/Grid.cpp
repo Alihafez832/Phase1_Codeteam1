@@ -84,6 +84,28 @@ void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 	player->Draw(pOutput);
 }
 
+Card* Grid::GetNextCard(const CellPosition& pos) const
+{
+	for (int num = pos.GetCellNum() + 1;num <= NumHorizontalCells * NumVerticalCells;num++) {
+		CellPosition p(num);
+		Card* pCard = cellList[p.VCell()][p.HCell()]->GetCard();
+		if (pCard != NULL)
+			return pCard;
+	}
+	return NULL;
+}
+
+Card* Grid::GetPreviousCard(const CellPosition& pos) const
+{
+	for (int num = pos.GetCellNum() - 1;num >=1;num++) {
+		CellPosition p(num);
+		Card* pCard = cellList[p.VCell()][p.HCell()]->GetCard();
+		if (pCard != NULL)
+			return pCard;
+	}
+	return NULL;
+}
+
 
 // ========= Setters and Getters Functions =========
 

@@ -43,8 +43,8 @@ public:
 
 	Card* GetCardInCell(const CellPosition& pos) const;
 	void UpdatePlayerCell(Player * player, const CellPosition & newPosition); // Update the player's pCell with the cellList's Cell pointer of the "newPosition",
-	                                                                          // Clears the player's circle from the previous cell
-	    																	  // and  Draws it in the new cell
+	Card* GetNextCard(const CellPosition& pos)const;						// Clears the player's circle from the previous cell
+	Card* GetPreviousCard(const CellPosition& pos)const;																  // and  Draws it in the new cell
 
 	// ========= Setters and Getters Functions =========
 
