@@ -11,7 +11,7 @@ void Card_CEL::SetDestination(const CellPosition& dest)
 		destination = dest;
 }
 
-void Card_CEL::ReadCadInputs(Grid* pGrid)
+void Card_CEL::ReadCardInputs(Grid* pGrid)
 {
 	Input* pInput = pGrid->GetInput();
 	Output* pOutput = pGrid->GetOutput();

@@ -79,6 +79,10 @@ void AddCardAction::Execute()
 		pCard = new Card_MOV(cardPosition);
 	else if (cardCode == "CRD")
 		pCard = new Card_CRD(cardPosition);
+	else {
+		pGridCheck->PrintErrorMessage("error! unkown card code, click to continue...");
+		return;
+	}
 	///TODO: Add the remaining else-if-condition cases of other card types
 
 

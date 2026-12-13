@@ -6,7 +6,7 @@ class Card_CEL:public NormalCard
 public:
 	Card_CEL(const CellPosition& pos);
 	void SetDestination(const CellPosition& dest);
-	virtual void ReadCadInputs(Grid* pGrid);
+	virtual void ReadCardInputs(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
 	virtual ~Card_CEL();
 };

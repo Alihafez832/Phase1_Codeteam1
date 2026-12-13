@@ -5,7 +5,7 @@ class Card_MOV:public NormalCard
 {
 	bool forward;
 public:
-	Card_MOV(CellPosition& pos);
+	Card_MOV(const CellPosition& pos);
 	virtual void ReadCardInputs(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
 	virtual~Card_MOV();

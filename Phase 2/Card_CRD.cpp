@@ -1,6 +1,6 @@
 #include "Card_CRD.h"
 
-Card_CRD::Card_CRD(CellPosition& pos) :NormalCard(pos)
+Card_CRD::Card_CRD(const CellPosition& pos) :NormalCard(pos)
 {
 	cardCode = "CRD";
 	next = true;

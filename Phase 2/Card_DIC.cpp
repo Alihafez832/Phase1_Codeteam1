@@ -1,6 +1,6 @@
 #include "Card_DIC.h"
 
-Card_DIC::Card_DIC(CellPosition& pos):NormalCard(pos)
+Card_DIC::Card_DIC(const CellPosition& pos):NormalCard(pos)
 {
 	cardCode = "DIC";
 	extraRoll = true;
@@ -10,10 +10,10 @@ void Card_DIC::ReadCardInputs(Grid* pGrid)
 {
 	Input* pInput = pGrid->GetInput();
 	Output* pOutput = pGrid->GetOutput();
-	pOutput->PrintMessage("new card_DIC! type the action (Extra or Skip) then press ENTER...");
+	pOutput->PrintMessage("new card_DIC! type the action (extra or skip) then press ENTER...");
 	string action = pInput->GetString(pOutput);
-	while (action != "Extra" && action != "Skip") {
-		pOutput->PrintMessage("Invalid! type exactly (Extra) or (Skip) then click ENTER...");
+	while (action != "extra" && action != "skip") {
+		pOutput->PrintMessage("Invalid! type exactly (extra) or (skip) then click ENTER...");
 		action = pInput->GetString(pOutput);
 	}
 	extraRoll = (action == "extra");

@@ -1,6 +1,6 @@
 #include "Card_MOV.h"
 
-Card_MOV::Card_MOV(CellPosition& pos):NormalCard(pos)
+Card_MOV::Card_MOV(const CellPosition& pos):NormalCard(pos)
 {
 	forward = true;
 	cardCode = "MOV";

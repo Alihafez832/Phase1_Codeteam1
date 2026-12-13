@@ -1,6 +1,6 @@
 #include "Card_BNS.h"
 
-Card_BNS::Card_BNS(CellPosition& pos):NormalCard(pos)
+Card_BNS::Card_BNS(const CellPosition& pos):NormalCard(pos)
 {
 	cardCode = "BNS";
 	giveLives = true;
@@ -11,7 +11,7 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 {
 	Input* pInput = pGrid->GetInput();
 	Output* pOutput = pGrid->GetOutput();
-	pOutput->PrintMessage("new card_BNS! type the action (liver or health) then press ENTER...");
+	pOutput->PrintMessage("new card_BNS! type the action (lives or health) then press ENTER...");
 	string action = pInput->GetString(pOutput);
 	while (action!= "lives" && action!="health"){
 		pOutput->PrintMessage("Invalid! type exactly (lives) or (health) then click ENTER...");
@@ -31,7 +31,7 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 
 void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 {
-	string what = giveLives ? "lives" : "helath";
+	string what = giveLives ? "lives" : "health";
 	pGrid->PrintErrorMessage("you have reached a card: <" + cardCode + ", " + what + ",amount =" + to_string(amount) + ">.click to continue...");
 	if (giveLives)
 		pPlayer->AddExtraLife(amount);

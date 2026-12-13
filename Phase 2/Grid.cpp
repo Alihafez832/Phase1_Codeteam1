@@ -97,7 +97,7 @@ Card* Grid::GetNextCard(const CellPosition& pos) const
 
 Card* Grid::GetPreviousCard(const CellPosition& pos) const
 {
-	for (int num = pos.GetCellNum() - 1;num >=1;num++) {
+	for (int num = pos.GetCellNum() - 1;num >=1;num--) {
 		CellPosition p(num);
 		Card* pCard = cellList[p.VCell()][p.HCell()]->GetCard();
 		if (pCard != NULL)

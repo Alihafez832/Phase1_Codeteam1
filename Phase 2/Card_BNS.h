@@ -6,7 +6,7 @@ class Card_BNS:public NormalCard
 	bool giveLives;
 	int amount;
 public:
-	Card_BNS(CellPosition& pos);
+	Card_BNS(const CellPosition& pos);
 	virtual void ReadCardInputs(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
 	virtual~Card_BNS();
