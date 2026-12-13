@@ -52,5 +52,5 @@ void Card_CRD::Load(ifstream& Infile)
 {
 	string direction;
 	Infile >> direction;
-	next = (direction == "previous");
+	next = (direction!= "previous");
 }

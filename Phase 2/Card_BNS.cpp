@@ -22,7 +22,7 @@ void Card_BNS::ReadCardInputs(Grid* pGrid)
 	pOutput->PrintMessage("enter the amount (0 to "+ to_string(maxAmount)+")...");
 	int value = pInput->GetInteger(pOutput);
 	while (value<0 || value>maxAmount) {
-		pOutput->PrintMessage("Invalid! the amount must be between 0 and" + to_string(maxAmount) + "...");
+		pOutput->PrintMessage("Invalid! the amount must be between 0 and " + to_string(maxAmount) + "...");
 		value = pInput->GetInteger(pOutput);
 	}
 	amount = value;

@@ -31,7 +31,7 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("you have reached a card: <" + cardCode + ", rows = " + to_string(rows) + ">. click to continue...");
 	CellPosition pos = pPlayer->GetCell()->GetCellPosition();
 	int newRow = pos.VCell() + rows;
-	if (newRow > NumVerticalCells)
+	if (newRow > NumVerticalCells - 1)
 		newRow = NumVerticalCells - 1;
 	CellPosition newPos(newRow, pos.HCell());
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
@@ -44,4 +44,17 @@ bool Card_SNK::IsValidPosition(const CellPosition& pos) const
 
 Card_SNK::~Card_SNK()
 {
+}
+
+void Card_SNK::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << rows << endl;
+}
+
+void Card_SNK::Load(ifstream& Infile)
+{
+	int r;
+	Infile >> r;
+	SetRows(r);
 }
