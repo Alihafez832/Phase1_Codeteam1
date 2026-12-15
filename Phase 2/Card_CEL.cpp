@@ -50,3 +50,19 @@ void Card_CEL::Load(ifstream& Infile)
 	CellPosition dest(num);
 	SetDestination(dest);
 }
+Card* Card_CEL::Clone() const
+{
+	return new Card_CEL(*this);
+}
+bool Card_CEL::IsValidPosition(
+	const CellPosition& pos) const
+{
+	if (!Card::IsValidPosition(pos))
+		return false;
+
+	if (destination.IsValidCell() &&
+		destination.GetCellNum() == pos.GetCellNum())
+		return false;
+
+	return true;
+}

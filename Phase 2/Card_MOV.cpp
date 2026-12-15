@@ -62,3 +62,7 @@ void Card_MOV::Load(ifstream& Infile)
 	Infile >> direction;
 	forward = (direction == "forward");
 }
+Card* Card_MOV::Clone() const
+{
+	return new Card_MOV(*this);
+}

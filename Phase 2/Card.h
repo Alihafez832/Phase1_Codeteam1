@@ -15,6 +15,7 @@ protected:
 
 	string cardCode; // A string representing the card code
 
+
 public:
 	Card(const CellPosition & pos);   // A Constructor for card that takes the cell position of it
 
@@ -23,6 +24,9 @@ public:
 	void SetCardCode(string ccode);   // The setter of card number
 
 	string GetCardCode();             // The getter of card number
+	virtual Card* Clone() const = 0;
+
+	void SetPosition(const CellPosition& pos);
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
 	                     // It is not a virtual function, because same implementation for any Card Type

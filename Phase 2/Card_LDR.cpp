@@ -91,3 +91,7 @@ void Card_LDR::Load(ifstream& Infile)
 	Infile >> r;
 	SetRows(r);
 }
+Card* Card_LDR::Clone() const
+{
+	return new Card_LDR(*this);
+}

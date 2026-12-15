@@ -10,5 +10,6 @@ public:
 	virtual~Card_DIC();
 	virtual void Save(ofstream& OutFile);
 	virtual void Load(ifstream& Infile);
+	virtual Card* Clone() const override;
 };
 

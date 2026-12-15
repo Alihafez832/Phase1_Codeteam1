@@ -46,3 +46,7 @@ void Card_DIC::Load(ifstream& Infile)
 	Infile >> action;
 	extraRoll = (action == "extra");
 }
+Card* Card_DIC::Clone() const
+{
+	return new Card_DIC(*this);
+}

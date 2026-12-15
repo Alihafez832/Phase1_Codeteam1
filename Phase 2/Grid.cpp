@@ -125,9 +125,13 @@ Output * Grid::GetOutput() const
 	return pOutput;
 }
 
-void Grid::SetClipboard(Card * pCard) // to be used in copy/cut
+void Grid::SetClipboard(Card* pCard)
 {
-	// you may update slightly in implementation if you want (but without breaking responsibilities)
+	if (clipboard == pCard)
+		return;
+
+	delete clipboard;
+
 	clipboard = pCard;
 }
 
@@ -294,6 +298,10 @@ void Grid::PrintErrorMessage(string msg)
 
 Grid::~Grid()
 {
+	delete clipboard;
+	clipboard = NULL;
+
+	
 	delete pInput;
 	delete pOutput;
 

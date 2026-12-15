@@ -12,7 +12,7 @@ class Card_LDR : public NormalCard
 
 public:
 	Card_LDR(const CellPosition & pos); // A Constructor takes card position
-
+	virtual Card* Clone() const override;
 	void SetRows(int rows); // A setter for the number of rows for any validations
 
 	virtual void ReadCardInputs(Grid * pGrid); // Reads the card inputs of Card_LDR which is: "rows", which should be read in "design-mode"

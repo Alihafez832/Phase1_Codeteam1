@@ -8,6 +8,8 @@
 #include "SwitchToPlayModeAction.h"
 #include "SwitchToDesignModeAction.h"
 #include "SelectCardAction.h"
+#include "CopyCardAction.h"
+#include "PasteCardAction.h"
 ///TODO: Add #include for all action types
 
 ApplicationManager::ApplicationManager()
@@ -68,7 +70,14 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case Select_Card:
 		pAct = new SelectCardAction(this);
 		break;
+	
+	case Copy_Card:
+		pAct = new CopyCardAction(this);
+		break;
 
+	case Paste_Card:
+		pAct = new PasteCardAction(this);
+		break;
 
 	case EXIT:
 		break;

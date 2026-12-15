@@ -29,3 +29,7 @@ void Card_KNG::ApplyChessAction(Grid * pGrid, Player * pPlayer)
 
 	pGrid->PrintErrorMessage("King: " + to_string(count) + " player(s) killed. Click to continue ...");
 }
+Card* Card_KNG::Clone() const
+{
+	return new Card_KNG(*this);
+}

@@ -11,6 +11,6 @@ protected:
 
 public:
 	Card_ROK(const CellPosition & pos);
-
+	virtual Card* Clone() const override;
 	virtual ~Card_ROK(); 
 };

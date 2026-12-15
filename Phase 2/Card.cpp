@@ -49,3 +49,7 @@ void Card::Load(ifstream& Infile)
 Card::~Card()
 {
 }
+void Card::SetPosition(const CellPosition& pos)
+{
+	position = pos;
+}

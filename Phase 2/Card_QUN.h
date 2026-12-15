@@ -13,4 +13,6 @@ public:
 	Card_QUN(const CellPosition & pos);
 
 	virtual ~Card_QUN();
+
+	virtual Card* Clone() const override;
 };

@@ -14,4 +14,5 @@ public:
 	Card_KNG(const CellPosition & pos); // A Constructor takes card position
 
 	virtual ~Card_KNG(); // A Virtual Destructor
+	virtual Card* Clone() const override;
 };

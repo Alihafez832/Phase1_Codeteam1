@@ -29,3 +29,7 @@ void Card_QUN::ApplyChessAction(Grid * pGrid, Player * pPlayer)
 
 	pGrid->PrintErrorMessage("Queen: " + to_string(count) + " player(s) lost 25 health. Click to continue ...");
 }
+Card* Card_QUN::Clone() const
+{
+	return new Card_QUN(*this);
+}

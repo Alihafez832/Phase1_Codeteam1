@@ -79,3 +79,7 @@ void Card_NYT::GiveBonus(Grid * pGrid, Player * pTarget)
 	else
 		pTarget->IncreaseHealth(pTarget->GetHealth() / 4); 
 }
+Card* Card_NYT::Clone() const
+{
+	return new Card_NYT(*this);
+}

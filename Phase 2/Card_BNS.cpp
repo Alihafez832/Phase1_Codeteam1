@@ -57,3 +57,7 @@ void Card_BNS::Load(ifstream& Infile)
 	giveLives = (action == "lives");
 	amount = value;
 }
+Card* Card_BNS::Clone() const
+{
+	return new Card_BNS(*this);
+}

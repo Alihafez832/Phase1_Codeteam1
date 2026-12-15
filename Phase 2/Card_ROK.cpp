@@ -51,3 +51,7 @@ void Card_ROK::ApplyChessAction(Grid * pGrid, Player * pPlayer)
 
 	pOutput->ClearStatusBar();
 }
+Card* Card_ROK::Clone() const
+{
+	return new Card_ROK(*this);
+}
