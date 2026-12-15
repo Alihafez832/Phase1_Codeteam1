@@ -168,3 +168,39 @@ CellPosition Input::GetCellClicked() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////// 
+
+bool Input::GetCellClickedOrQuit(
+	CellPosition& cellPos) const
+{
+	int x, y;
+	char key;
+
+	cellPos = CellPosition();
+
+	while (true)
+	{
+		if (pWind->GetKeyPress(key) != NO_KEYPRESS)
+		{
+			if (key == 'q' || key == 'Q')
+				return false;
+		}
+
+		if (pWind->GetMouseClick(x, y) != NO_CLICK)
+		{
+			if (x >= 0 &&
+				x < NumHorizontalCells * UI.CellWidth &&
+				y >= UI.ToolBarHeight &&
+				y < UI.ToolBarHeight +
+				NumVerticalCells * UI.CellHeight)
+			{
+				cellPos.SetHCell(x / UI.CellWidth);
+
+				cellPos.SetVCell(
+					(y - UI.ToolBarHeight) /
+					UI.CellHeight);
+			}
+
+			return true;
+		}
+	}
+}

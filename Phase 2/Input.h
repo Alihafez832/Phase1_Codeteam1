@@ -19,6 +19,8 @@ public:
 
 	// ========== General Functions ==========
 
+	bool GetCellClickedOrQuit(CellPosition& cellPos) const;
+
 	Input(window *pW);  // Consturctor: Points to the passed window pointer
 
 	void GetPointClicked(int &x, int &y) const; // Wait for a Mouse Click and Gets the real coordinates (x,y) of it

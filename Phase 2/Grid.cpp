@@ -58,12 +58,17 @@ bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is n
 
 void Grid::RemoveCardFromCell(const CellPosition & pos)
 {
-	if (pos.IsValidCell()) // Check if valid position
-	{
-		// Note: you can deallocate the object here before setting the pointer to null if it is needed
+	if (!pos.IsValidCell())
+		return;
 
-		cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
+	if (selectedCardPosition.IsValidCell() &&
+		selectedCardPosition.GetCellNum() ==
+		pos.GetCellNum())
+	{
+		ClearSelection();
 	}
+
+	cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
 }
 Card* Grid::GetCardInCell(const CellPosition& pos) const
 {
@@ -306,4 +311,63 @@ Grid::~Grid()
 	{
 		delete playerList[i];
 	}
+}
+
+void Grid::SetSelectedCard(const CellPosition& pos)
+{
+	if (!pos.IsValidCell())
+		return;
+
+	if (GetCardInCell(pos) == NULL)
+		return;
+
+	ClearSelection();
+
+	selectedCardPosition = pos;
+
+	cellList[pos.VCell()][pos.HCell()]
+		->SetHighlighted(true);
+}
+
+Card* Grid::GetSelectedCard() const
+{
+	return GetCardInCell(selectedCardPosition);
+}
+
+CellPosition Grid::GetSelectedCardPosition() const
+{
+	return selectedCardPosition;
+}
+
+void Grid::ClearSelection()
+{
+	if (selectedCardPosition.IsValidCell())
+	{
+		cellList[selectedCardPosition.VCell()]
+			[selectedCardPosition.HCell()]
+			->SetHighlighted(false);
+	}
+
+	selectedCardPosition = CellPosition();
+}
+
+int Grid::CountCardsByCode(const string& code) const
+{
+	int count = 0;
+
+	for (int i = 0; i < NumVerticalCells; i++)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			Card* pCard = cellList[i][j]->GetCard();
+
+			if (pCard != NULL &&
+				pCard->GetCardCode() == code)
+			{
+				count++;
+			}
+		}
+	}
+
+	return count;
 }

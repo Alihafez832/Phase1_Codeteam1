@@ -20,6 +20,8 @@ class Grid
 															// We make it array of pointers not objects because
 															// there are NO default constructor for class Cell
 
+	CellPosition selectedCardPosition;
+
 	Player* playerList[MaxPlayerCount]; // An array of "Pointers" to the Players of the Game (MaxPlayerCount Players)
 	int currPlayerNumber;   // The player number that has the turn to play 
 							// currPlayerNumber is: from 0 to MaxPlayerCount - 1
@@ -78,6 +80,18 @@ public:
 
 	void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
 									    // We added this function once here because it is used many times by other classes
+
+	void SetSelectedCard(const CellPosition& pos);
+
+	Card* GetSelectedCard() const;
+
+	CellPosition GetSelectedCardPosition() const;
+
+	void ClearSelection();
+
+	int CountCardsByCode(const string& code) const;
+
+
 
 	~Grid(); // A destructor for any needed deallcations
 };

@@ -7,7 +7,7 @@
 #include "InputDiceValueAction.h"
 #include "SwitchToPlayModeAction.h"
 #include "SwitchToDesignModeAction.h"
-
+#include "SelectCardAction.h"
 ///TODO: Add #include for all action types
 
 ApplicationManager::ApplicationManager()
@@ -18,7 +18,7 @@ ApplicationManager::ApplicationManager()
 	pGrid = new Grid(pInput, pOutput);
 }
 
-////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////k
 
 ApplicationManager::~ApplicationManager()
 {
@@ -64,6 +64,11 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		// create an object of AddCardAction here
 		pAct = new AddCardAction(this);
 		break;
+
+	case Select_Card:
+		pAct = new SelectCardAction(this);
+		break;
+
 
 	case EXIT:
 		break;

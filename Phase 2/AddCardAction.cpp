@@ -1,120 +1,174 @@
+
 #include "AddCardAction.h"
-#include "Card_SNK.h"
+#include "Grid.h"
 #include "Input.h"
 #include "Output.h"
+
 #include "Card_LDR.h"
-#include"Card_CEL.h"
-#include "Card_BNS.h"
-#include "Card_DIC.h"
-#include "Card_MOV.h"
+#include "Card_SNK.h"
+#include "Card_CEL.h"
 #include "Card_CRD.h"
+#include "Card_MOV.h"
+#include "Card_DIC.h"
+#include "Card_BNS.h"
 
+#include "Card_KNG.h"
+#include "Card_QUN.h"
+#include "Card_ROK.h"
+#include "Card_NYT.h"
 
-AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
+AddCardAction::AddCardAction(ApplicationManager* pApp)
+    : Action(pApp)
 {
-	// Initializes the pManager pointer of Action with the passed pointer
+    isValid = false;
+}
+
+void AddCardAction::ReadActionParameters()
+{
+    isValid = false;
+
+    Grid* pGrid = pManager->GetGrid();
+    Input* pInput = pGrid->GetInput();
+    Output* pOutput = pGrid->GetOutput();
+
+    pOutput->PrintMessage("Enter the card code:");
+    cardCode = pInput->GetString(pOutput);
+
+    if (cardCode.empty())
+    {
+        pOutput->ClearStatusBar();
+        return;
+    }
+
+    if (cardCode != "LDR" &&
+        cardCode != "SNK" &&
+        cardCode != "CEL" &&
+        cardCode != "CRD" &&
+        cardCode != "MOV" &&
+        cardCode != "DIC" &&
+        cardCode != "BNS" &&
+        cardCode != "KNG" &&
+        cardCode != "QUN" &&
+        cardCode != "ROK" &&
+        cardCode != "NYT")
+    {
+        pGrid->PrintErrorMessage(
+            "Invalid card code. Click to continue.");
+        return;
+    }
+
+    pOutput->PrintMessage("Click on the card cell:");
+    cardPosition = pInput->GetCellClicked();
+
+    if (!cardPosition.IsValidCell())
+    {
+        pGrid->PrintErrorMessage(
+            "Invalid cell. Click to continue.");
+        return;
+    }
+
+    int cellNum = cardPosition.GetCellNum();
+
+    if (cellNum == 1 || cellNum == 99)
+    {
+        pGrid->PrintErrorMessage(
+            "Cards are not allowed in cells 1 and 99.");
+        return;
+    }
+
+    if (pGrid->GetCardInCell(cardPosition) != NULL)
+    {
+        pGrid->PrintErrorMessage(
+            "This cell already contains a card.");
+        return;
+    }
+
+    if (cardCode == "KNG" &&
+        pGrid->CountCardsByCode("KNG") >= 2)
+    {
+        pGrid->PrintErrorMessage(
+            "Maximum two King cards are allowed.");
+        return;
+    }
+
+    isValid = true;
+}
+
+void AddCardAction::Execute()
+{
+    ReadActionParameters();
+
+    if (!isValid)
+        return;
+
+    Grid* pGrid = pManager->GetGrid();
+    Card* pCard = NULL;
+
+    if (cardCode == "LDR")
+        pCard = new Card_LDR(cardPosition);
+
+    else if (cardCode == "SNK")
+        pCard = new Card_SNK(cardPosition);
+
+    else if (cardCode == "CEL")
+        pCard = new Card_CEL(cardPosition);
+
+    else if (cardCode == "CRD")
+        pCard = new Card_CRD(cardPosition);
+
+    else if (cardCode == "MOV")
+        pCard = new Card_MOV(cardPosition);
+
+    else if (cardCode == "DIC")
+        pCard = new Card_DIC(cardPosition);
+
+    else if (cardCode == "BNS")
+        pCard = new Card_BNS(cardPosition);
+
+    else if (cardCode == "KNG")
+        pCard = new Card_KNG(cardPosition);
+
+    else if (cardCode == "QUN")
+        pCard = new Card_QUN(cardPosition);
+
+    else if (cardCode == "ROK")
+        pCard = new Card_ROK(cardPosition);
+
+    else if (cardCode == "NYT")
+        pCard = new Card_NYT(cardPosition);
+
+    if (pCard == NULL)
+        return;
+
+    if (!pCard->IsValidPosition(cardPosition))
+    {
+        delete pCard;
+
+        pGrid->PrintErrorMessage(
+            "This card cannot be placed in this cell.");
+
+        return;
+    }
+
+    pCard->ReadCardInputs(pGrid);
+
+    if (!pGrid->AddCardToCell(pCard))
+    {
+        delete pCard;
+
+        pGrid->PrintErrorMessage(
+            "Unable to add the card.");
+
+        return;
+    }
+
+    pGrid->GetOutput()->PrintMessage(
+        "Card added successfully.");
 }
 
 AddCardAction::~AddCardAction()
 {
 }
 
-void AddCardAction::ReadActionParameters() 
-{
 
 
-	///TODO: Make the needed validations on the read inputs below
-
-
-	// 1- Get a Pointer to the Input / Output Interfaces
-	Input * pInput = pManager->GetGrid()->GetInput();
-	Output * pOutput = pManager->GetGrid()->GetOutput();
-	
-	// 2- Read the "cardCode" parameter and set its data member
-	pOutput->PrintMessage("Enter the card code: ");
-	cardCode = pInput->GetString(pOutput); // Sets the cardCode data member with the entered
-	
-	// 3- Read the "cardPosition" parameter (its cell position) and set its data member
-	pOutput->PrintMessage("Click on card cell: ");
-	cardPosition = pInput->GetCellClicked(); // Sets the cardPosition data member with the entered
-
-	// Note: Reading the [ card inputs ] of this card type
-	//       will be done in Execute() after dynamically allocating the card-type object
-
-}
-
-void AddCardAction::Execute() 
-{
-
-	
-	///TODO: Make the needed validations on the read inputs below
-
-
-	// 1- The first line of any Action Execution is to read its parameter first to set data members
-	ReadActionParameters(); 
-	Grid* pGridCheck = pManager->GetGrid();
-	if (!cardPosition.IsValidCell()) {
-		pGridCheck->PrintErrorMessage("error: you must click on a grid cell! click to continue...");
-		return;
-	}
-	int cellNum = cardPosition.GetCellNum();
-	if (cellNum == 1 || cellNum == 99) {
-		pGridCheck->PrintErrorMessage("error: no card is allowed to be put in cell 1 or 99! click to continue...");
-		return;
-	}
-	// 2- If condition on the "cardCode" and create the appropriate card object type
-
-	Card * pCard = NULL; // will point to the card object type
-	if (cardCode == "LDR")
-		pCard = new Card_LDR(cardPosition);
-	else if (cardCode == "SNK")
-		pCard = new Card_SNK(cardPosition);
-	else if (cardCode == "CEL")
-		pCard = new Card_CEL(cardPosition);
-	else if (cardCode == "BNS")
-		pCard = new Card_BNS(cardPosition);
-	else if (cardCode == "DIC")
-		pCard = new Card_DIC(cardPosition);
-	else if (cardCode == "MOV")
-		pCard = new Card_MOV(cardPosition);
-	else if (cardCode == "CRD")
-		pCard = new Card_CRD(cardPosition);
-	else {
-		pGridCheck->PrintErrorMessage("error! unkown card code, click to continue...");
-		return;
-	}
-	///TODO: Add the remaining else-if-condition cases of other card types
-
-
-
-	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
-	if (pCard)
-	{
-		// A- We get a pointer to the Game from the ApplicationManager
-		Grid* pGrid = pManager->GetGrid();
-
-		// B- Make the "pCard" reads its own card inputs: ReadCardInputs(), 
-		//    It is virtual and depends on the card type
-		if (!pCard->IsValidPosition(cardPosition)){
-			pGrid->PrintErrorMessage("Error:The card cannot be placed to this cell! Click to continue ...");
-			delete pCard;
-			return;
-		}
-		pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
-
-		// C- Add the card object to its Cell
-		bool added = pGrid->AddCardToCell(pCard);
-
-		// D- if the Card cannot be added in the Cell, Print the appropriate error message on statusbar
-		if (!added)
-		{
-			// Print an appropriate message
-			pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
-			delete pCard;
-		}
-		
-	}
-
-	// Here, the card is created and added to its Cell, so we finished executing the AddCardAction
-
-}
