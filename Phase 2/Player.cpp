@@ -155,6 +155,9 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	if (destinationCellNum == NumVerticalCells * NumHorizontalCells)
 	{
 		pGrid->SetEndGame(true);
+		pGrid->GetOutput()->PrintMessage(
+			"Player " + to_string(playerNum) + " Wins!"
+		);
 	}
 
 	
