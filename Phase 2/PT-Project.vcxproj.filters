@@ -22,11 +22,11 @@
     <Filter Include="GameObjects">
       <UniqueIdentifier>{c61abd84-e3da-41ae-a86c-6d797be2f1dc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="GameObjects\Cards">
-      <UniqueIdentifier>{28af86b7-026e-44cd-b907-8de0d89f27ee}</UniqueIdentifier>
-    </Filter>
     <Filter Include="GUIClasses">
       <UniqueIdentifier>{03fd4e0d-92e0-4271-bb9b-d6e9f21ec35f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Grid\Cards">
+      <UniqueIdentifier>{28af86b7-026e-44cd-b907-8de0d89f27ee}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -149,7 +149,7 @@
     </ClCompile>
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Card.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="AddCardAction.cpp">
       <Filter>Actions</Filter>
@@ -173,37 +173,39 @@
       <Filter>GUIClasses</Filter>
     </ClCompile>
     <ClCompile Include="NormalCard.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="Card_LDR.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="ChessCard.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="DeleteCardAction.cpp" />
     <ClCompile Include="InputDiceValueAction.cpp" />
     <ClCompile Include="Card_KNG.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="Card_QUN.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="NewGameAction.cpp" />
     <ClCompile Include="SwitchToPlayModeAction.cpp" />
     <ClCompile Include="SwitchToDesignModeAction.cpp" />
     <ClCompile Include="Card_ROK.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="Card_NYT.cpp">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClCompile>
     <ClCompile Include="Card_SNK.cpp" />
     <ClCompile Include="Card_CEL.cpp" />
-    <ClCompile Include="Card_BNS.cpp" />
     <ClCompile Include="Card_DIC.cpp" />
     <ClCompile Include="Card_MOV.cpp" />
     <ClCompile Include="Card_CRD.cpp" />
+    <ClCompile Include="Card_BNS.cpp">
+      <Filter>Grid\Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -276,7 +278,7 @@
       <Filter>Actions</Filter>
     </ClInclude>
     <ClInclude Include="Card.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="AddCardAction.h">
       <Filter>Actions</Filter>
@@ -304,30 +306,30 @@
     </ClInclude>
     <ClInclude Include="DEFS.h" />
     <ClInclude Include="NormalCard.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="Card_LDR.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="ChessCard.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="DeleteCardAction.h" />
     <ClInclude Include="InputDiceValueAction.h" />
     <ClInclude Include="Card_KNG.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="Card_QUN.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="NewGameAction.h" />
     <ClInclude Include="SwitchToPlayModeAction.h" />
     <ClInclude Include="SwitchToDesignModeAction.h" />
     <ClInclude Include="Card_ROK.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="Card_NYT.h">
-      <Filter>GameObjects\Cards</Filter>
+      <Filter>Grid\Cards</Filter>
     </ClInclude>
     <ClInclude Include="Card_SNK.h" />
     <ClInclude Include="Card_CEL.h" />

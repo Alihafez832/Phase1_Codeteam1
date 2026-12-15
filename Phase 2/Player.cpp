@@ -154,10 +154,9 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 	// 5. Reaching exactly cell 100 means the player wins
 	// Cell 100 is not an actual grid cell, so do not update pCell.
-	if (destinationCellNum == NumVerticalCells * NumHorizontalCells + 1)
+	if (destinationCellNum == NumVerticalCells * NumHorizontalCells )
 	{
 		pGrid->SetEndGame(true);
-		return;
 	}
 
 	
@@ -179,13 +178,13 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 void Player::Kill(Grid* pGrid)
 {
-	if (lives <= 0)
-		return;
-
 	lives--;
 	health = 100;
 
 	CellPosition startPosition(NumVerticalCells - 1, 0);
+	if (lives == 0) {
+		ClearDrawing(pGrid->GetOutput());
+	}
 
 	pGrid->UpdatePlayerCell(this, startPosition);
 
