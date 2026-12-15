@@ -35,7 +35,7 @@ void InputDiceValueAction::Execute()
     Player* pPlayer = pGrid->GetCurrentPlayer();
     if (pPlayer->MustSkipNextRoll()) {
         pPlayer->SetSkipNextRoll(false);
-        pGrid->PrintErrorMessage("This player skips his role, click to continue...");
+        pGrid->PrintErrorMessage("This player skips his roll, click to continue...");
         pGrid->AdvanceCurrentPlayer();
         return;
     }

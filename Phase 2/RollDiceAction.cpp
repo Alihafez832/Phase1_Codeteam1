@@ -16,7 +16,8 @@ void RollDiceAction::ReadActionParameters()
 
 void RollDiceAction::Execute()
 {
-		
+    ReadActionParameters();
+
     // 1. Get the Grid pointer
     Grid* pGrid = pManager->GetGrid();
 

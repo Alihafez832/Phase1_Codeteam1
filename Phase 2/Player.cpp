@@ -147,14 +147,12 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	CellPosition position = pCell->GetCellPosition();
 
 	int destinationCellNum = position.GetCellNum() + diceNumber;
-
-	// 4. If the destination exceeds cell 100, discard the move
-	if (destinationCellNum > NumVerticalCells * NumHorizontalCells + 1)
+	// 4. If the destination exceeds cell 99, discard the move
+	if (destinationCellNum > NumVerticalCells * NumHorizontalCells)
 		return;
 
-	// 5. Reaching exactly cell 100 means the player wins
-	// Cell 100 is not an actual grid cell, so do not update pCell.
-	if (destinationCellNum == NumVerticalCells * NumHorizontalCells )
+	// 5. Reaching exactly cell 99 means the player wins
+	if (destinationCellNum == NumVerticalCells * NumHorizontalCells)
 	{
 		pGrid->SetEndGame(true);
 	}
@@ -178,13 +176,17 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 void Player::Kill(Grid* pGrid)
 {
-	lives--;
-	health = 100;
+	{
+		if (lives <= 0)
+			return;
 
-	CellPosition startPosition(NumVerticalCells-1, 0);
+		lives--;
+		health = 100;
 
-	pGrid->UpdatePlayerCell(this, startPosition);
+		CellPosition startPosition(NumVerticalCells - 1, 0);
 
+		pGrid->UpdatePlayerCell(this, startPosition);
+	}
 }
 
 
@@ -192,7 +194,7 @@ void Player::Kill(Grid* pGrid)
 void Player::DecreaseHealth(Grid* pGrid, int amount)
 {
 	// A dead player cannot lose more health
-	if (lives <= 0)
+	if (lives <= 0 || amount<=0)
 		return;
 
 	// Decrease the player's health
