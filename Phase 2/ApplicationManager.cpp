@@ -10,6 +10,8 @@
 #include "SelectCardAction.h"
 #include "CopyCardAction.h"
 #include "PasteCardAction.h"
+#include "MoveCardAction.h"
+#include "ShuffleCardAction.h"
 ///TODO: Add #include for all action types
 
 ApplicationManager::ApplicationManager()
@@ -78,7 +80,13 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case Paste_Card:
 		pAct = new PasteCardAction(this);
 		break;
+	case Move_Card:
+		pAct = new MoveCardAction(this);
+		break;
 
+	case Shuffle_Card:
+		pAct = new ShuffleCardAction(this);
+		break;
 	case EXIT:
 		break;
 
