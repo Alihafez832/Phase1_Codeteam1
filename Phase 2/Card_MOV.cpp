@@ -31,7 +31,7 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 		NewNum = currentNum + dice;
 	else
 		NewNum = currentNum - dice;
-	if (NewNum == NumHorizontalCells * NumVerticalCells + 1) {
+	if (NewNum == NumHorizontalCells * NumVerticalCells ) {
 		pGrid->SetEndGame(true);
 		return;
 	}
