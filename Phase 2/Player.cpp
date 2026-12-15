@@ -181,10 +181,7 @@ void Player::Kill(Grid* pGrid)
 	lives--;
 	health = 100;
 
-	CellPosition startPosition(NumVerticalCells - 1, 0);
-	if (lives == 0) {
-		ClearDrawing(pGrid->GetOutput());
-	}
+	CellPosition startPosition(NumVerticalCells-1, 0);
 
 	pGrid->UpdatePlayerCell(this, startPosition);
 
