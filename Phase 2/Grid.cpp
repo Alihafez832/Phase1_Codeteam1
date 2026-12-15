@@ -379,3 +379,58 @@ int Grid::CountCardsByCode(const string& code) const
 
 	return count;
 }
+int Grid::GetCardCount() const
+{
+	int count = 0;
+
+	for (int i = 0; i < NumVerticalCells; i++)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			if (cellList[i][j]->GetCard() != NULL)
+			{
+				count++;
+			}
+		}
+	}
+
+	return count;
+}
+void Grid::SaveAll(ofstream& OutFile) const
+{
+	for (int i = 0; i < NumVerticalCells; i++)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			Card* pCard = cellList[i][j]->GetCard();
+
+			if (pCard != NULL)
+			{
+				pCard->Save(OutFile);
+			}
+		}
+	}
+}
+void Grid::ClearAllCards()
+{
+	ClearSelection();
+
+	SetClipboard(NULL);
+
+	for (int i = 0; i < NumVerticalCells; i++)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			Card* pCard = cellList[i][j]->GetCard();
+
+			if (pCard != NULL)
+			{
+				cellList[i][j]->SetCard(NULL);
+
+				delete pCard;
+			}
+
+			cellList[i][j]->SetHighlighted(false);
+		}
+	}
+}

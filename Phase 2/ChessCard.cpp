@@ -69,3 +69,9 @@ color ChessCard::GetCellColor()
 ChessCard::~ChessCard()
 {
 }
+void ChessCard::Save(ofstream& OutFile)
+{
+	Card::Save(OutFile);
+
+	OutFile << endl;
+}

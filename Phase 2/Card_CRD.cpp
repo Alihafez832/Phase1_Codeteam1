@@ -51,8 +51,16 @@ void Card_CRD::Save(ofstream& OutFile)
 void Card_CRD::Load(ifstream& Infile)
 {
 	string direction;
-	Infile >> direction;
-	next = (direction!= "previous");
+
+	if (!(Infile >> direction) ||
+		(direction != "next" &&
+			direction != "previous"))
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
+	next = (direction == "next");
 }
 Card* Card_CRD::Clone() const
 {

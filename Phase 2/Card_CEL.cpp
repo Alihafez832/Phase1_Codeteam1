@@ -45,9 +45,25 @@ void Card_CEL::Save(ofstream& OutFile)
 
 void Card_CEL::Load(ifstream& Infile)
 {
-	int num;
-	Infile >> num;
+	int num = 0;
+
+	if (!(Infile >> num) ||
+		num < 1 ||
+		num > NumVerticalCells * NumHorizontalCells)
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	CellPosition dest(num);
+
+	if (!dest.IsValidCell() ||
+		dest.GetCellNum() == position.GetCellNum())
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	SetDestination(dest);
 }
 Card* Card_CEL::Clone() const

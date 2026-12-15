@@ -52,9 +52,19 @@ void Card_BNS::Save(ofstream& OutFile)
 void Card_BNS::Load(ifstream& Infile)
 {
 	string action;
-	int value;
-	Infile >> action >> value;
+	int value = 0;
+
+	if (!(Infile >> action >> value) ||
+		(action != "lives" &&
+			action != "health") ||
+		value <= 0)
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	giveLives = (action == "lives");
+
 	amount = value;
 }
 Card* Card_BNS::Clone() const

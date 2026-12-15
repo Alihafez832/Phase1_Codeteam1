@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 
 #include "UI_Info.h"
 #include "DEFS.h"
@@ -91,7 +92,11 @@ public:
 
 	int CountCardsByCode(const string& code) const;
 
+	int GetCardCount() const;
 
+	void SaveAll(ofstream& OutFile) const;
+
+	void ClearAllCards();
 
 	~Grid(); // A destructor for any needed deallcations
 };

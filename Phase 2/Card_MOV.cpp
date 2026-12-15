@@ -59,7 +59,15 @@ void Card_MOV::Save(ofstream& OutFile)
 void Card_MOV::Load(ifstream& Infile)
 {
 	string direction;
-	Infile >> direction;
+
+	if (!(Infile >> direction) ||
+		(direction != "forward" &&
+			direction != "backward"))
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	forward = (direction == "forward");
 }
 Card* Card_MOV::Clone() const

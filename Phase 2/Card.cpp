@@ -1,11 +1,11 @@
 #include "Card.h"
+int Card::nextID = 1;
 
-
-Card::Card(const CellPosition & pos) // sets the cell position of the Card
+Card::Card(const CellPosition& pos)
 {
-	position = pos; // Sets Position
+	position = pos;
+	AssignNewID();
 }
-
 CellPosition Card::GetPosition() const
 {
 	return position;
@@ -41,7 +41,9 @@ bool Card::IsValidPosition(const CellPosition & pos)const {
 }
 void Card::Save(ofstream& OutFile)
 {
-	OutFile << cardCode << " " << position.GetCellNum();
+	OutFile << cardID << " "
+		<< cardCode << " "
+		<< position.GetCellNum();
 }
 void Card::Load(ifstream& Infile)
 {
@@ -52,4 +54,25 @@ Card::~Card()
 void Card::SetPosition(const CellPosition& pos)
 {
 	position = pos;
+}
+int Card::GetCardID() const
+{
+	return cardID;
+}
+
+void Card::SetCardID(int id)
+{
+	if (id <= 0)
+		return;
+
+	cardID = id;
+
+	if (id >= nextID)
+		nextID = id + 1;
+}
+
+void Card::AssignNewID()
+{
+	cardID = nextID;
+	nextID++;
 }

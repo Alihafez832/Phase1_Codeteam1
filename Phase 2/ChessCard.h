@@ -7,7 +7,7 @@ class ChessCard : public Card
 {
 protected:
 	virtual bool IsInPieceRange(int dv, int dh) const = 0;
-
+	virtual void Save(ofstream& OutFile) override;
 	virtual void ApplyChessAction(Grid* pGrid, Player* pPlayer) = 0;
 
 public:

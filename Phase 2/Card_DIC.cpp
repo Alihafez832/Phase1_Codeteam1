@@ -43,7 +43,15 @@ void Card_DIC::Save(ofstream& OutFile)
 void Card_DIC::Load(ifstream& Infile)
 {
 	string action;
-	Infile >> action;
+
+	if (!(Infile >> action) ||
+		(action != "extra" &&
+			action != "skip"))
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	extraRoll = (action == "extra");
 }
 Card* Card_DIC::Clone() const

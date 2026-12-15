@@ -79,9 +79,9 @@ void PasteCardAction::Execute()
         return;
 
     Grid* pGrid = pManager->GetGrid();
-
+    
     Card* pNewCard = pGrid->GetClipboard()->Clone();
-
+    pNewCard->AssignNewID();
     pNewCard->SetPosition(destination);
 
     if (!pGrid->AddCardToCell(pNewCard))

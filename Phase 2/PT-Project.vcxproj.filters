@@ -211,6 +211,8 @@
     <ClCompile Include="PasteCardAction.cpp" />
     <ClCompile Include="MoveCardAction.cpp" />
     <ClCompile Include="ShuffleCardAction.cpp" />
+    <ClCompile Include="SaveGridAction.cpp" />
+    <ClCompile Include="OpenGridAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -347,6 +349,8 @@
     <ClInclude Include="PasteCardAction.h" />
     <ClInclude Include="MoveCardAction.h" />
     <ClInclude Include="ShuffleCardAction.h" />
+    <ClInclude Include="SaveGridAction.h" />
+    <ClInclude Include="OpenGridAction.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

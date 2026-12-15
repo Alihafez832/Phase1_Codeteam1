@@ -87,8 +87,14 @@ void Card_LDR::Save(ofstream& OutFile)
 
 void Card_LDR::Load(ifstream& Infile)
 {
-	int r;
-	Infile >> r;
+	int r = 0;
+
+	if (!(Infile >> r) || r <= 0)
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	SetRows(r);
 }
 Card* Card_LDR::Clone() const

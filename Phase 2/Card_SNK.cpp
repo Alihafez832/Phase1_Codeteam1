@@ -54,8 +54,14 @@ void Card_SNK::Save(ofstream& OutFile)
 
 void Card_SNK::Load(ifstream& Infile)
 {
-	int r;
-	Infile >> r;
+	int r = 0;
+
+	if (!(Infile >> r) || r <= 0)
+	{
+		Infile.setstate(ios::failbit);
+		return;
+	}
+
 	SetRows(r);
 }
 Card* Card_SNK::Clone() const

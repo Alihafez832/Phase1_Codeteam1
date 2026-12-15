@@ -10,6 +10,9 @@ using namespace std;
 // it may have additional data members, in addition, functions like: Apply(), ...etc. have different implementation depending on card type
 class Card
 {
+private:
+	int cardID;
+	static int nextID;
 protected:
 	CellPosition position; // The current cell position of the card
 
@@ -27,6 +30,11 @@ public:
 	virtual Card* Clone() const = 0;
 
 	void SetPosition(const CellPosition& pos);
+	int GetCardID() const;
+
+	void SetCardID(int id);
+
+	void AssignNewID();
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
 	                     // It is not a virtual function, because same implementation for any Card Type
