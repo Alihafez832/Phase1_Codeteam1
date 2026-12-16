@@ -1,0 +1,8 @@
+7
+1 NYT 81
+5 DIC 85 extra
+6 CEL 59 26
+2 QUN 53
+3 KNG 34
+4 CRD 40 next
+7 BNS 28 health 99

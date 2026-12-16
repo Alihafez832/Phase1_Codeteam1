@@ -32,7 +32,7 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 		pTarget = pGrid->GetPreviousCard(currentPos);
 	if (pTarget == NULL)
 		return;
-	pGrid->UpdatePlayerCell(pPlayer, pTarget->GetPosition());
+	pPlayer->MoveToCell(pGrid, pTarget->GetPosition());
 	if (next)
 		pTarget->Apply(pGrid, pPlayer);
 

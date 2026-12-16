@@ -30,7 +30,8 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("you have reached a card: <" + cardCode + ",destination:" + to_string(destination.GetCellNum()) + ">. click to continue...");
 	if (!destination.IsValidCell())
 		return;
-	pGrid->UpdatePlayerCell(pPlayer, destination);
+	pPlayer->MoveToCell(pGrid, destination);
+
 }
 
 Card_CEL::~Card_CEL()

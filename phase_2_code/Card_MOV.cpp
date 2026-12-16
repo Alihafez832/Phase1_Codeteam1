@@ -31,14 +31,16 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 		NewNum = currentNum + dice;
 	else
 		NewNum = currentNum - dice;
-	if (NewNum == NumHorizontalCells * NumVerticalCells + 1) {
+	if (NewNum == NumHorizontalCells * NumVerticalCells ) {
+		CellPosition winPos(NewNum);
+		pPlayer->MoveToCell(pGrid, winPos);
 		pGrid->SetEndGame(true);
 		return;
 	}
 	if (NewNum<1 || NewNum>NumHorizontalCells * NumVerticalCells)
 		return;
 	CellPosition newPos(NewNum);
-	pGrid->UpdatePlayerCell(pPlayer, newPos);
+	pPlayer->MoveToCell(pGrid, newPos);
 	if (forward) {
 		Card* pDestCard = pGrid->GetCardInCell(newPos);
 		if (pDestCard != NULL)

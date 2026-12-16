@@ -63,11 +63,9 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	if (newRow < 0)
 		newRow = 0;
 	CellPosition newPos(newRow, pos.HCell());
-	pGrid->UpdatePlayerCell(pPlayer, newPos);
+	pPlayer->MoveToCell(pGrid, newPos);
 
-	// 2- Move the player up the number of "rows"
 	
-	///TODO: Complete the function as described in part 2
 
 
 

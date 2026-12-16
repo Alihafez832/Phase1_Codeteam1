@@ -223,6 +223,8 @@ void Grid::HighlightCardRange(ChessCard* pCard)
 			}
 		}
 	}
+	for (int i = 0;i < MaxPlayerCount;i++)
+		playerList[i]->Draw(pOutput);
 }
 
 void Grid::ClearHighlights()
@@ -233,6 +235,8 @@ void Grid::ClearHighlights()
 			cellList[i][j]->Draw(pOutput);
 		}
 	}
+	for (int i = 0;i < MaxPlayerCount;i++)
+		playerList[i]->Draw(pOutput);
 }
 
 int Grid::GetPlayersInCardRange(ChessCard* pCard, Player* players[]) const

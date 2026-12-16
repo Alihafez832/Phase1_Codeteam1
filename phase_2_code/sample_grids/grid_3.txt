@@ -1,0 +1,8 @@
+7
+7 QUN 80
+1 BNS 82 lives 2
+5 NYT 85
+3 MOV 46 forward
+2 CRD 51 next
+4 KNG 26
+6 DIC 31 skip

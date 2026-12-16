@@ -53,18 +53,16 @@ void Card_BNS::Load(ifstream& Infile)
 {
 	string action;
 	int value = 0;
-
-	if (!(Infile >> action >> value) ||
-		(action != "lives" &&
-			action != "health") ||
-		value <= 0)
-	{
+	if (!(Infile >> action >> value) || action != "lives" && action != "health") {
 		Infile.setstate(ios::failbit);
 		return;
 	}
-
+	int maxAmount = (action == "lives") ? 3 : 100;
+	if (value<0 || value>maxAmount) {
+		Infile.setstate(ios::failbit);
+		return;
+	}
 	giveLives = (action == "lives");
-
 	amount = value;
 }
 Card* Card_BNS::Clone() const

@@ -19,6 +19,7 @@ void InputDiceValueAction::ReadActionParameters()
     pOutput->PrintMessage("Enter dice value (1-6): ");
 
     diceNumber = pInput->GetInteger(pOutput);
+    pOutput->ClearStatusBar();
 }
 
 void InputDiceValueAction::Execute()

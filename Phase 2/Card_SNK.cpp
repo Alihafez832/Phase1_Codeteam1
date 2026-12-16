@@ -34,7 +34,7 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 	if (newRow > NumVerticalCells - 1)
 		newRow = NumVerticalCells - 1;
 	CellPosition newPos(newRow, pos.HCell());
-	pGrid->UpdatePlayerCell(pPlayer, newPos);
+	pPlayer->MoveToCell(pGrid, newPos);
 }
 
 bool Card_SNK::IsValidPosition(const CellPosition& pos) const
